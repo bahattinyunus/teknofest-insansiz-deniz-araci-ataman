@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sungur-d-ida"
+version = "1.0.0"
+description = "SUNGUR-D Autonomous Unmanned Surface Vehicle (TEKNOFEST IDA) Autonomy Stack"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "SUNGUR-D Autonomy Team" },
+]
+keywords = ["usv", "autonomous-surface-vehicle", "teknofest", "robotics", "navigation"]
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+viz = [
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+dev = [
+    "pytest>=7.4",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+    "ida_navigation*",
+    "ida_perception*",
+    "ida_control*",
+    "ida_mission*",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

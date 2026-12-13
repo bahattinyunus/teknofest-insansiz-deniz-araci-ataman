@@ -1,21 +1,130 @@
-# SUNGUR-D: System Parameters
+# SUNGUR-D: Autonomous USV System Parameters
+# TEKNOFEST Insansiz Deniz Araci (IDA) — Central Configuration
 
 perception:
-    camera:
-        model: "ZED2i"
-        resolution: [1280, 720]
-        framerate: 30
-    lidar:
-        model: "RPLidar A3"
-        range: 25.0
-        angle_min: 0.0
-        angle_max: 360.0
+  camera:
+    model: "ZED2i"
+    resolution: [1280, 720]
+    framerate: 30
+    yolo_model: "yolov10s_fp16.engine"
+    input_size: [640, 640]
+    confidence_threshold: 0.45
+
+  lidar:
+    model: "RPLidar A3"
+    range_min: 0.20          # meters
+    range_max: 25.0          # meters
+    angle_min: 0.0           # degrees
+    angle_max: 360.0         # degrees
+    scan_frequency_hz: 10.0
+
+  sor_filter:
+    k_neighbors: 6           # Nearest neighbors per point for SOR
+    std_ratio: 1.5           # Outlier threshold: mean + std_ratio * std
+    temporal_persistence:
+      enabled: true
+      min_consecutive_frames: 3
+      spatial_tolerance_m: 0.35
+      max_age_sec: 1.5
+
+  ekf:
+    state_dim: 5             # [x, y, psi, v, omega]
+    update_rate_hz: 20.0
+    process_noise:
+      x: 0.05
+      y: 0.05
+      psi: 0.02
+      v: 0.10
+      omega: 0.05
+    measurement_noise:
+      gps_xy: 0.50
+      imu_psi: 0.03
+      imu_omega: 0.02
+      vo_v: 0.15
+
+  buoy_gate:
+    min_gate_width_m: 2.0
+    max_gate_width_m: 10.0
+    max_detection_range_m: 20.0
 
 navigation:
-    algorithm: "A*"
-    max_velocity: 1.5 # m/s
-    safety_margin: 0.5 # meters
+  costmap:
+    width_m: 40.0
+    height_m: 40.0
+    resolution_m: 0.25       # 160x160 grid for fast O(1) lookup on Jetson CPU
+    inscribed_radius_m: 0.55 # Half-width of catamaran hull
+    inflation_radius_m: 1.50 # Safety margin including wave/current drift
+    cost_scaling_factor: 2.5
+    dynamic_layer_decay_sec: 3.0
+
+  astar:
+    algorithm: "Enhanced A*"
+    allow_diagonal: true
+    prevent_corner_cutting: true
+    heuristic: "euclidean"   # euclidean | octile
+    obstacle_weight: 2.0     # Weight applied to precomputed w(n) cost
+    replan_frequency_hz: 1.5 # Event-driven / low-frequency global replanning
+
+  local_planner:
+    control_frequency_hz: 15.0
+    max_velocity_mps: 1.5
+    min_velocity_mps: 0.2
+    max_yaw_rate_radps: 1.0
+    lookahead_distance_m: 2.0
+    goal_tolerance_m: 0.60
+    emergency_stop_distance_m: 0.85
 
 control:
-    pid_thrust: [0.8, 0.1, 0.05]
-    pid_yaw: [1.2, 0.2, 0.1]
+  pid_thrust:
+    kp: 0.80
+    ki: 0.10
+    kd: 0.05
+    integral_limit: 0.50     # Anti-windup clamp
+    output_min: -1.0
+    output_max: 1.0
+
+  pid_yaw:
+    kp: 1.20
+    ki: 0.20
+    kd: 0.10
+    integral_limit: 0.40     # Anti-windup clamp
+    output_min: -1.0
+    output_max: 1.0
+    wrap_heading_error: true # Normalize yaw error to [-pi, pi]
+
+  thruster_mixer:
+    model: "BlueRobotics T200"
+    thruster_spacing_m: 0.60
+    pwm_min_us: 1100
+    pwm_neutral_us: 1500
+    pwm_max_us: 1900
+    deadband_us: 30          # Compensated around neutral 1500 us
+    slew_rate_limit_per_sec: 2.0
+    voltage_compensation:
+      enabled: true
+      nominal_voltage_v: 16.0
+      min_voltage_v: 13.6
+      max_voltage_v: 16.8
+
+mission:
+  safety_watchdog:
+    enabled: true
+    heartbeat_timeout_sec: 2.0
+    sensor_timeout_sec: 3.0
+    failsafe_action: "HOLD_STOP" # HOLD_STOP | RETURN_TO_HOME
+
+  battery:
+    chemistry: "4S LiPo"
+    nominal_voltage_v: 16.0
+    warning_voltage_v: 14.4  # ~3.60 V/cell -> Return-to-Home warning
+    critical_voltage_v: 13.6 # ~3.40 V/cell -> Immediate Failsafe Stop
+    max_current_a: 60.0
+
+  geofence:
+    enabled: true
+    frame_id: "map"
+    x_min_m: 0.0
+    x_max_m: 40.0
+    y_min_m: 0.0
+    y_max_m: 40.0
+    boundary_margin_m: 1.0

@@ -43,7 +43,7 @@
 
 ## 🏗 Sistem Mimarisi (Topoloji)
 
-Aşağıdaki diygram, aracın bilişsel mimarisini ve veri akış şemasını temsil etmektedir:
+Aşağıdaki diyagram, aracın bilişsel mimarisini ve veri akış şemasını temsil etmektedir:
 
 ```mermaid
 graph TD
@@ -61,7 +61,7 @@ graph TD
     subgraph "KONTROL & İCRA (Actuation)"
         MISSION --> PID["PID Controller"]
         PID --> THRUST["Thruster Management System"]
-        THRUST --> T200["T200 Brushed Motors"]
+        THRUST --> T200["T200 Brushless Thrusters"]
     end
 
     style ZED fill:#1a2b3c,stroke:#00d2ff,color:#fff
@@ -144,6 +144,33 @@ QR kod veya sembol tanıma algoritmaları ile belirlenen iskeleye çarpma şidde
 
 ---
 
+## 📂 Proje Yapısı (Repository Structure)
+
+```text
+teknofest_insansiz_deniz_araci/
+├── src/
+│   ├── ida_navigation/      # 2-katmanlı Costmap, O(1) Inflation, Enhanced A* & Local Planner
+│   ├── ida_perception/      # SOR & Zamansal Lidar Filtresi, 5-Durumlu Marine EKF, Şamandıra Kapı Tespiti
+│   ├── ida_control/         # Anti-Windup PID, T200 Diferansiyel Mikser, 3-DOF Katamaran Simülatörü
+│   ├── ida_mission/         # Görev Durum Makinesi, Safety Watchdog, Batarya & Geofence Koruması
+│   └── ida_description/     # URDF / Gövde tanımları
+├── config/
+│   ├── params.yaml          # Merkezi algılama, navigasyon, kontrol ve görev parametreleri
+│   └── nav2_costmap.yaml    # ROS2 Nav2 uyumlu global/local costmap yapılandırması
+├── docs/
+│   ├── NAVIGATION.md        # Costmap, Enhanced A*, Jetson CPU analizi ve gerçek su değerlendirmeleri
+│   ├── PERCEPTION.md        # ZED 2i/YOLOv10, Lidar SOR, Marine EKF ve kapı tespiti
+│   ├── PROPULSION.md        # PID, T200 mikser (deadband/slew-rate/voltaj) ve 3-DOF dinamik model
+│   └── reports/             # Simülasyon telemetri kayıtları ve analiz grafikleri
+├── scripts/
+│   ├── benchmark_navigation.py  # Enhanced A* + Costmap performans ve gecikme kıyaslama aracı
+│   ├── telemetry_viewer.py      # Simülasyon telemetri görselleştirme aracı
+│   └── setup.sh                 # Ortam kurulum betiği
+└── tests/                   # Birim ve entegrasyon test paketi (pytest)
+```
+
+---
+
 ## 🚀 Hızlı Başlangıç (Quick Start)
 
 ### 📦 Depoyu Klonlayın & Yapılandırın
@@ -160,6 +187,21 @@ rosdep install -i --from-path src --rosdistro humble -y
 # Derleme
 colcon build --symlink-install
 source install/setup.bash
+```
+
+### 🧪 Test & Benchmark
+
+Algoritmalar (algılama filtreleri, Marine EKF, Costmap + Enhanced A*, PID + T200 mikser ve görev güvenlik katmanı) simülasyon ortamında birim ve entegrasyon testleriyle doğrulanmaktadır:
+
+```bash
+# Tüm birim ve entegrasyon testlerini çalıştırın
+pytest
+
+# Ayrıntılı test çıktısı için
+pytest -v
+
+# Enhanced A* + 2-katmanlı Costmap gecikme ve düğüm genişletme benchmark'ı
+python scripts/benchmark_navigation.py
 ```
 
 ---
@@ -191,8 +233,8 @@ Detaylı analiz için [Navigasyon Dokümanı](docs/NAVIGATION.md) sayfasını zi
 ## 📅 Proje Takvimi
 - [x] **Faz 1:** Sistem Mimarisi & Donanım Seçimi
 - [x] **Faz 2:** Simülasyon Ortamının Hazırlanması
-- [/] **Faz 3:** Otonom Seyir Algoritmalarının Geliştirilmesi
-- [ ] **Faz 4:** Saha Testleri & Algoritma Optimizasyonu
+- [/] **Faz 3:** Otonom Seyir Algoritmalarının Geliştirilmesi *(Çekirdek algılama, navigasyon, kontrol ve görev algoritmaları simülasyon ortamında doğrulandı)*
+- [ ] **Faz 4:** Gerçek Su Saha Testleri, Donanım Kalibrasyonu & Algoritma Optimizasyonu
 
 ---
 

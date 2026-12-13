@@ -1,0 +1,182 @@
+# SUNGUR-D Autonomous Unmanned Surface Vehicle (TEKNOFEST IDA)
+# ROS2 Nav2 Costmap, Global Planner, and Local Controller Configuration
+# Sensors: RPLidar A3 (25.0 m, 360 deg) + Stereolabs ZED2i Stereo Camera
+# Kinematic & Safety Specs: max_velocity = 1.5 m/s, safety_margin (robot_radius) = 0.5 m
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 2.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_link
+      use_sim_time: false
+      robot_radius: 0.5          # SUNGUR-D safety_margin (meters)
+      resolution: 0.25           # meters/cell (100x100 m arena -> 400x400 grid)
+      track_unknown_space: true
+      always_send_full_costmap: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+        enabled: true
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: rplidar_a3 zed2i_pointcloud
+        rplidar_a3:
+          topic: /scan
+          data_type: "LaserScan"
+          marking: true
+          clearing: true
+          max_obstacle_height: 2.5
+          min_obstacle_height: 0.05
+          obstacle_max_range: 25.0     # RPLidar A3 max range
+          obstacle_min_range: 0.2
+          raytrace_max_range: 25.0
+          raytrace_min_range: 0.0
+          inf_is_valid: true
+        zed2i_pointcloud:
+          topic: /zed2i/zed_node/point_cloud/cloud_registered
+          data_type: "PointCloud2"
+          marking: true
+          clearing: true
+          max_obstacle_height: 2.5
+          min_obstacle_height: 0.15    # Filter water surface wave reflections
+          obstacle_max_range: 15.0
+          obstacle_min_range: 0.4
+          raytrace_max_range: 16.0
+          raytrace_min_range: 0.0
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        enabled: true
+        cost_scaling_factor: 3.0       # Exponential obstacle proximity decay
+        inflation_radius: 2.0          # Smooth proximity penalty radius (meters)
+        inflate_unknown: false
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 10.0
+      publish_frequency: 5.0
+      global_frame: odom
+      robot_base_frame: base_link
+      use_sim_time: false
+      rolling_window: true
+      width: 12                  # 12x12 m rolling local window
+      height: 12
+      resolution: 0.1            # Fine resolution for reactive buoy avoidance
+      robot_radius: 0.5          # SUNGUR-D safety_margin (meters)
+      always_send_full_costmap: true
+      plugins: ["obstacle_layer", "inflation_layer"]
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: rplidar_a3 zed2i_pointcloud
+        rplidar_a3:
+          topic: /scan
+          data_type: "LaserScan"
+          marking: true
+          clearing: true
+          max_obstacle_height: 2.5
+          min_obstacle_height: 0.05
+          obstacle_max_range: 12.0
+          obstacle_min_range: 0.2
+          raytrace_max_range: 12.0
+          raytrace_min_range: 0.0
+          inf_is_valid: true
+        zed2i_pointcloud:
+          topic: /zed2i/zed_node/point_cloud/cloud_registered
+          data_type: "PointCloud2"
+          marking: true
+          clearing: true
+          max_obstacle_height: 2.5
+          min_obstacle_height: 0.15
+          obstacle_max_range: 10.0
+          obstacle_min_range: 0.4
+          raytrace_max_range: 12.0
+          raytrace_min_range: 0.0
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        enabled: true
+        cost_scaling_factor: 3.5
+        inflation_radius: 1.8
+        inflate_unknown: false
+
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 5.0
+    use_sim_time: false
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_smac_planner/SmacPlanner2D"
+      tolerance: 0.5
+      downsample_costmap: false
+      allow_unknown: true
+      max_iterations: 1000000
+      max_planning_time: 2.0
+      cost_travel_multiplier: 2.0      # Matches EnhancedAStarPlanner obstacle_weight
+      use_final_approach_orientation: false
+      smoother:
+        max_iterations: 1000
+        w_smooth: 0.3
+        w_data: 0.2
+        tolerance: 1.0e-10
+
+controller_server:
+  ros__parameters:
+    use_sim_time: false
+    controller_frequency: 10.0
+    min_x_velocity_threshold: 0.01
+    min_y_velocity_threshold: 0.0
+    min_theta_velocity_threshold: 0.01
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["general_goal_checker"]
+    controller_plugins: ["FollowPath"]
+
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.5
+      movement_time_allowance: 10.0
+
+    general_goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.5
+      yaw_goal_tolerance: 0.35
+      stateful: true
+
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      min_vel_x: 0.0
+      max_vel_x: 1.5                   # SUNGUR-D max_velocity (m/s)
+      min_vel_y: 0.0
+      max_vel_y: 0.0
+      max_vel_theta: 1.2               # rad/s
+      min_speed_xy: 0.0
+      max_speed_xy: 1.5
+      min_speed_theta: 0.0
+      acc_lim_x: 0.8
+      acc_lim_y: 0.0
+      acc_lim_theta: 1.5
+      decel_lim_x: -0.8
+      decel_lim_y: 0.0
+      decel_lim_theta: -1.5
+      vx_samples: 7
+      vy_samples: 1
+      vtheta_samples: 15
+      sim_time: 2.0
+      linear_granularity: 0.1
+      angular_granularity: 0.05
+      transform_tolerance: 0.2
+      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      BaseObstacle.scale: 0.05
+      PathAlign.scale: 24.0
+      GoalAlign.scale: 16.0
+      PathDist.scale: 24.0
+      GoalDist.scale: 18.0
+      RotateToGoal.scale: 24.0
