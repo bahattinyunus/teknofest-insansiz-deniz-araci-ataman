@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<!-- SUNGUR-D Catamaran USV URDF/Xacro (TEKNOFEST 2026 V1.2 Compliant: 1.30 x 0.90 x 0.65 m, 22 kg) -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="sungur_d">
+
+  <xacro:property name="hull_length" value="1.30"/>
+  <xacro:property name="hull_width" value="0.22"/>
+  <xacro:property name="hull_height" value="0.32"/>
+  <xacro:property name="pontoon_offset_y" value="0.34"/>
+  <xacro:property name="total_mass" value="22.0"/>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <mass value="${total_mass}"/>
+      <inertia ixx="2.4" ixy="0.0" ixz="0.0" iyy="3.8" iyz="0.0" izz="4.6"/>
+    </inertial>
+    <!-- Port Pontoon -->
+    <visual>
+      <origin xyz="0 ${pontoon_offset_y} 0" rpy="0 0 0"/>
+      <geometry><box size="${hull_length} ${hull_width} ${hull_height}"/></geometry>
+    </visual>
+    <!-- Starboard Pontoon -->
+    <visual>
+      <origin xyz="0 -${pontoon_offset_y} 0" rpy="0 0 0"/>
+      <geometry><box size="${hull_length} ${hull_width} ${hull_height}"/></geometry>
+    </visual>
+    <!-- Central Waterproof Electronics Deck -->
+    <visual>
+      <origin xyz="0 0 0.18" rpy="0 0 0"/>
+      <geometry><box size="0.80 0.72 0.14"/></geometry>
+    </visual>
+  </link>
+
+  <!-- Stereolabs ZED 2i (IP66) -->
+  <link name="zed2i_camera_link"/>
+  <joint name="zed2i_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="zed2i_camera_link"/>
+    <origin xyz="0.32 0 0.48" rpy="0 0 0"/>
+  </joint>
+
+  <!-- RPLidar A3 inside Waterproof Acrylic Dome -->
+  <link name="lidar_link"/>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.28 0 0.60" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Pixhawk 6C IMU + GNSS -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.0 0 0.22" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Twin BlueRobotics T200 Brushless Thrusters (Shrouded with Finger Guards) -->
+  <link name="thruster_port_link"/>
+  <joint name="thruster_port_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="thruster_port_link"/>
+    <origin xyz="-0.62 ${pontoon_offset_y} -0.14" rpy="0 0 0"/>
+  </joint>
+
+  <link name="thruster_starboard_link"/>
+  <joint name="thruster_starboard_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="thruster_starboard_link"/>
+    <origin xyz="-0.62 -${pontoon_offset_y} -0.14" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Physical Red Power-Cut E-Stop Button -->
+  <link name="estop_button_link"/>
+  <joint name="estop_button_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="estop_button_link"/>
+    <origin xyz="-0.18 0 0.30" rpy="0 0 0"/>
+  </joint>
+
+</robot>

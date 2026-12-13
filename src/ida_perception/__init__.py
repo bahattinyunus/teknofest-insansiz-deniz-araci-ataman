@@ -6,6 +6,14 @@ from .buoy_detector import (
     GateDetector,
     NavigationGate,
 )
+from .buoy_specs import (
+    BuoyRole,
+    BuoySpec,
+    DetectedBuoy,
+    TargetColor,
+    V1_2_BUOY_SPECS,
+    verify_target_buoy,
+)
 from .ekf_fusion import (
     FusedObstacle,
     MarineEKF,
@@ -22,6 +30,9 @@ from .lidar_filter import (
 __all__ = [
     "BuoyColor",
     "BuoyDetection",
+    "BuoyRole",
+    "BuoySpec",
+    "DetectedBuoy",
     "FusedObstacle",
     "GateDetector",
     "LidarScan",
@@ -29,7 +40,10 @@ __all__ = [
     "NavigationGate",
     "SensorFusionTracker",
     "StatisticalOutlierRemoval",
+    "TargetColor",
     "TemporalPersistenceFilter",
+    "V1_2_BUOY_SPECS",
     "normalize_angle",
     "polar_to_cartesian",
+    "verify_target_buoy",
 ]

@@ -1,246 +1,103 @@
-"""KORFEZ USV telemetry analysis and high-DPI visualization CLI."""
+"""SUNGUR-D Telemetry Analyzer & TEKNOFEST §3.3 Autonomy Video Pane-2 Graph Generator."""
 
 from __future__ import annotations
 
 import argparse
-import os
 from pathlib import Path
-import sys
-from typing import Optional
-
-import numpy as np
+import matplotlib
 import pandas as pd
 
-DEFAULT_INPUT = os.path.join("docs", "reports", "sim_telemetry_001.csv")
 
-
-def _extract_elapsed_seconds(df: pd.DataFrame) -> np.ndarray:
-    """Convert the ``timestamp`` column to elapsed seconds starting at 0.0."""
-    if "timestamp" not in df.columns or len(df) == 0:
-        return np.array([], dtype=float)
-
-    ts = df["timestamp"]
-    if pd.api.types.is_numeric_dtype(ts):
-        values = ts.to_numpy(dtype=float)
-        return values - values[0]
-
-    parsed = pd.to_datetime(ts, utc=True, errors="coerce")
-    if parsed.isna().any():
-        numeric = pd.to_numeric(ts, errors="coerce")
-        if numeric.isna().any():
-            return np.arange(len(df), dtype=float)
-        values = numeric.to_numpy(dtype=float)
-        return values - values[0]
-
-    deltas = (parsed - parsed.iloc[0]).dt.total_seconds().to_numpy(dtype=float)
-    return deltas
-
-
-def compute_telemetry_stats(df: pd.DataFrame) -> dict[str, float]:
-    """Compute summary statistics from a KORFEZ telemetry DataFrame."""
-    if df.empty:
-        return {
-            "samples": 0.0,
-            "duration_s": 0.0,
-            "max_velocity_mps": 0.0,
-            "avg_velocity_mps": 0.0,
-            "min_voltage_v": 0.0,
-            "max_voltage_v": 0.0,
-            "peak_current_a": 0.0,
-            "avg_current_a": 0.0,
-            "estimated_energy_wh": 0.0,
-        }
-
-    elapsed_s = _extract_elapsed_seconds(df)
-    duration_s = float(elapsed_s[-1] - elapsed_s[0]) if len(elapsed_s) > 1 else 0.0
-
-    velocity = df["velocity"].to_numpy(dtype=float)
-    voltage = df["voltage"].to_numpy(dtype=float)
-    current = df["current"].to_numpy(dtype=float)
-    power_w = voltage * current
-
-    if len(elapsed_s) > 1 and duration_s > 0.0:
-        trapz_fn = getattr(np, "trapezoid", getattr(np, "trapz", None))
-        energy_ws = float(trapz_fn(power_w, elapsed_s))
-        estimated_energy_wh = energy_ws / 3600.0
-    else:
-        estimated_energy_wh = 0.0
-
-    return {
-        "samples": float(len(df)),
-        "duration_s": duration_s,
-        "max_velocity_mps": float(np.max(velocity)),
-        "avg_velocity_mps": float(np.mean(velocity)),
-        "min_voltage_v": float(np.min(voltage)),
-        "max_voltage_v": float(np.max(voltage)),
-        "peak_current_a": float(np.max(current)),
-        "avg_current_a": float(np.mean(current)),
-        "estimated_energy_wh": estimated_energy_wh,
-    }
-
-
-def format_telemetry_summary(stats: dict[str, float], source: str = "") -> str:
-    """Format telemetry summary statistics into a readable multi-line report."""
-    header = f"--- Telemetry Summary: {source} ---" if source else "--- Telemetry Summary ---"
-    lines = [
-        header,
-        f"Samples          : {int(stats['samples'])}",
-        f"Duration         : {stats['duration_s']:.2f} s",
-        f"Max Velocity     : {stats['max_velocity_mps']:.2f} m/s",
-        f"Avg Velocity     : {stats['avg_velocity_mps']:.2f} m/s",
-        f"Min Voltage      : {stats['min_voltage_v']:.2f} V",
-        f"Peak Current     : {stats['peak_current_a']:.2f} A",
-        f"Estimated Energy : {stats['estimated_energy_wh']:.4f} Wh",
-    ]
-    return "\n".join(lines)
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CSV = REPO_ROOT / "docs" / "reports" / "sim_telemetry_001.csv"
 
 
 def visualize_telemetry(
-    file_path: str | os.PathLike[str],
-    output_path: Optional[str | os.PathLike[str]] = None,
-    show: bool = True,
-    summary_only: bool = False,
-    dpi: int = 300,
-) -> dict[str, float]:
-    """Load telemetry CSV, print summary statistics, and optionally save/show plots."""
-    input_path = Path(file_path)
-    if not input_path.exists():
-        raise FileNotFoundError(f"Telemetry file not found: {input_path}")
-
-    df = pd.read_csv(input_path)
-    stats = compute_telemetry_stats(df)
-    print(format_telemetry_summary(stats, source=str(input_path)))
-
-    if summary_only:
-        return stats
-
-    import matplotlib
-
-    if not show or (sys.platform.startswith("linux") and not os.environ.get("DISPLAY")):
-        matplotlib.use("Agg", force=True)
-
+    file_path: str | Path,
+    output_path: str | Path | None = None,
+    show: bool = False,
+) -> Path:
+    if not show:
+        matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    elapsed_s = _extract_elapsed_seconds(df)
-    x_axis = elapsed_s if len(elapsed_s) == len(df) else np.arange(len(df), dtype=float)
+    csv_path = Path(file_path)
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Telemetry file not found: {csv_path}")
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
+    df = pd.read_csv(csv_path)
+    time_axis = pd.to_datetime(df["timestamp"], errors="coerce")
+    if time_axis.isna().all():
+        x_vals = df.index
+        x_label = "Sample Index"
+    else:
+        x_vals = (time_axis - time_axis.iloc[0]).dt.total_seconds()
+        x_label = "Elapsed Time (s)"
 
-    # Panel 1: Velocity and Heading
-    ax1.plot(x_axis, df["velocity"], label="Velocity (m/s)", color="#1f77b4", linewidth=2.0)
-    ax1.set_ylabel("Velocity (m/s)", color="#1f77b4")
-    ax1.tick_params(axis="y", labelcolor="#1f77b4")
-    ax1.grid(True, linestyle=":", alpha=0.6)
-    ax1.set_title("KORFEZ USV Telemetry Analysis")
+    speed_col = "ground_speed" if "ground_speed" in df.columns else "velocity"
 
-    ax1_2 = ax1.twinx()
-    ax1_2.plot(
-        x_axis,
-        df["heading"],
-        label="Heading (deg)",
-        color="#d62728",
-        linestyle="--",
-        linewidth=1.8,
-    )
-    ax1_2.set_ylabel("Heading (deg)", color="#d62728")
-    ax1_2.tick_params(axis="y", labelcolor="#d62728")
+    fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
+    fig.suptitle(f"SUNGUR-D Telemetry & TEKNOFEST §3.3 Pane-2 Analysis — {csv_path.name}", fontsize=13, fontweight="bold")
 
-    lines1, labels1 = ax1.get_legend_handles_labels()
-    lines2, labels2 = ax1_2.get_legend_handles_labels()
-    ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left")
+    # Panel 1: Ground Speed vs Speed Setpoint
+    axes[0].plot(x_vals, df[speed_col], label="Actual Speed (m/s)", color="#0077b6", linewidth=2.0)
+    if "speed_setpoint" in df.columns:
+        axes[0].plot(x_vals, df["speed_setpoint"], label="Speed Setpoint (m/s)", color="#00b4d8", linestyle="--", linewidth=1.6)
+    axes[0].set_ylabel("Speed (m/s)")
+    axes[0].grid(True, alpha=0.3)
+    axes[0].legend(loc="upper right")
 
-    # Panel 2: Battery Voltage and Current
-    ax2.plot(x_axis, df["voltage"], label="Voltage (V)", color="#2ca02c", linewidth=2.0)
-    ax2.set_ylabel("Voltage (V)", color="#2ca02c")
-    ax2.set_xlabel("Elapsed Time (s)")
-    ax2.tick_params(axis="y", labelcolor="#2ca02c")
-    ax2.grid(True, linestyle=":", alpha=0.6)
+    # Panel 2: Heading/Yaw vs Heading Setpoint
+    axes[1].plot(x_vals, df["heading"], label="Actual Heading (deg)", color="#d62828", linewidth=2.0)
+    if "heading_setpoint" in df.columns:
+        axes[1].plot(x_vals, df["heading_setpoint"], label="Heading Setpoint (deg)", color="#f77f00", linestyle="--", linewidth=1.6)
+    axes[1].set_ylabel("Heading (deg)")
+    axes[1].grid(True, alpha=0.3)
+    axes[1].legend(loc="upper right")
 
-    ax2_2 = ax2.twinx()
-    ax2_2.plot(x_axis, df["current"], label="Current (A)", color="#ff7f0e", linewidth=1.8)
-    ax2_2.set_ylabel("Current (A)", color="#ff7f0e")
-    ax2_2.tick_params(axis="y", labelcolor="#ff7f0e")
+    # Panel 3: Thruster Force Requests (or Battery fallback)
+    if "thrust_left_n" in df.columns and "thrust_right_n" in df.columns:
+        axes[2].plot(x_vals, df["thrust_left_n"], label="Port T200 Force (N)", color="#2a9d8f", linewidth=1.8)
+        axes[2].plot(x_vals, df["thrust_right_n"], label="Starboard T200 Force (N)", color="#264653", linewidth=1.8)
+        axes[2].set_ylabel("Thruster Force (N)")
+    else:
+        axes[2].plot(x_vals, df["voltage"], label="Voltage (V)", color="#2a9d8f", linewidth=1.8)
+        axes[2].set_ylabel("Voltage (V)")
+    axes[2].set_xlabel(x_label)
+    axes[2].grid(True, alpha=0.3)
+    axes[2].legend(loc="upper right")
 
-    lines3, labels3 = ax2.get_legend_handles_labels()
-    lines4, labels4 = ax2_2.get_legend_handles_labels()
-    ax2.legend(lines3 + lines4, labels3 + labels4, loc="upper left")
+    fig.tight_layout(rect=[0, 0.02, 1, 0.96])
 
-    summary_box = (
-        f"Duration: {stats['duration_s']:.1f}s | "
-        f"Max/Avg Vel: {stats['max_velocity_mps']:.2f}/{stats['avg_velocity_mps']:.2f} m/s | "
-        f"Min V: {stats['min_voltage_v']:.2f}V | "
-        f"Peak I: {stats['peak_current_a']:.2f}A | "
-        f"Energy: {stats['estimated_energy_wh']:.4f} Wh"
-    )
-    fig.suptitle(summary_box, fontsize=9, y=0.02)
-    fig.tight_layout(rect=(0.0, 0.04, 1.0, 1.0))
+    out = Path(output_path) if output_path else csv_path.with_suffix(".png")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=150)
 
-    target_output = (
-        Path(output_path) if output_path is not None else input_path.with_suffix(".png")
-    )
-    target_output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(target_output, dpi=dpi)
-    print(f"Visualization saved to: {target_output}")
+    print(f"=== SUNGUR-D Telemetry Summary ({csv_path.name}) ===")
+    print(f"Samples        : {len(df)}")
+    print(f"Max/Avg Speed  : {df[speed_col].max():.2f} / {df[speed_col].mean():.2f} m/s")
+    if "voltage" in df.columns and "current" in df.columns:
+        dt_hours = (float(x_vals.iloc[-1] - x_vals.iloc[0]) / 3600.0) if len(df) > 1 else 0.0
+        est_wh = float((df["voltage"] * df["current"]).mean() * dt_hours)
+        print(f"Min Voltage      : {df['voltage'].min():.2f} V (Max: {df['voltage'].max():.2f} V)")
+        print(f"Current Peak     : {df['current'].max():.2f} A")
+        print(f"Estimated Energy : {est_wh:.3f} Wh")
+    print(f"Plot saved to  : {out}")
 
     if show:
         plt.show()
     plt.close(fig)
-    return stats
+    return out
 
 
-def build_arg_parser() -> argparse.ArgumentParser:
-    """Create the CLI argument parser for the telemetry viewer."""
-    parser = argparse.ArgumentParser(
-        description="Analyze and visualize KORFEZ USV telemetry CSV logs."
-    )
-    parser.add_argument(
-        "-i",
-        "--input",
-        default=DEFAULT_INPUT,
-        help=f"Path to telemetry CSV file (default: {DEFAULT_INPUT})",
-    )
-    parser.add_argument(
-        "-o",
-        "--output",
-        default=None,
-        help="Output PNG path (defaults to <input_stem>.png)",
-    )
-    parser.add_argument(
-        "--no-show",
-        action="store_true",
-        help="Render and save figure headlessly without opening a GUI window",
-    )
-    parser.add_argument(
-        "--summary-only",
-        action="store_true",
-        help="Print telemetry statistics only without generating a plot",
-    )
-    parser.add_argument(
-        "--dpi",
-        type=int,
-        default=300,
-        help="Output PNG resolution in DPI (default: 300)",
-    )
-    return parser
-
-
-def main(argv: Optional[list[str]] = None) -> int:
-    """CLI entry point."""
-    parser = build_arg_parser()
-    args = parser.parse_args(argv)
-    try:
-        visualize_telemetry(
-            file_path=args.input,
-            output_path=args.output,
-            show=not args.no_show,
-            summary_only=args.summary_only,
-            dpi=args.dpi,
-        )
-    except FileNotFoundError as exc:
-        print(f"Error: {exc}", file=sys.stderr)
-        return 1
-    return 0
+def main() -> None:
+    parser = argparse.ArgumentParser(description="SUNGUR-D Telemetry Viewer & TEKNOFEST §3.3 Graph Tool")
+    parser.add_argument("--input", "-i", type=Path, default=DEFAULT_CSV, help="Input telemetry CSV path")
+    parser.add_argument("--output", "-o", type=Path, default=None, help="Output PNG path")
+    parser.add_argument("--no-show", action="store_true", help="Headless mode (save PNG without GUI window)")
+    args = parser.parse_args()
+    visualize_telemetry(args.input, args.output, show=not args.no_show)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

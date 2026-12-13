@@ -1,39 +1,32 @@
-# ROS2 + Python .gitignore
-
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-env/
-build/
-develop/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-*.egg-info/
-.installed.cfg
-*.egg
 
-# ROS2
+# Virtual environments & distributions
+.venv/
+venv/
+env/
+dist/
+*.egg-info/
+
+# ROS2 build artifacts
+build/
 install/
 log/
-build/
+logs/
+*.db3
+*.mcap
 
-# IDEs
+# AI model weights & TensorRT engines
+*.pt
+*.onnx
+*.engine
+
+# IDEs & OS
 .vscode/
 .idea/
-
-# OS
+*.swp
 .DS_Store
 Thumbs.db
-
-# Project Assets
-README_UTF8.md
+.pytest_cache/

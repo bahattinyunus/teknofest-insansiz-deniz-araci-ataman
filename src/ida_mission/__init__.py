@@ -31,6 +31,11 @@ from .state_machine import (
     TelemetrySnapshot,
     WatchdogStatus,
 )
+from .tek2026_fsm import (
+    CoursePhase,
+    Teknofest2026Config,
+    Teknofest2026MissionFSM,
+)
 
 __all__ = [
     "AutonomyMode",
@@ -52,6 +57,9 @@ __all__ = [
     "SafetyLimits",
     "SafetyWatchdog",
     "StateTransition",
+    "Teknofest2026Config",
+    "Teknofest2026MissionFSM",
+    "CoursePhase",
     "TelemetrySnapshot",
     "WatchdogStatus",
     "Waypoint",

@@ -301,20 +301,28 @@ teknofest-insansiz-deniz-araci-korfez/
 │   ├── sungur_d_hero.jpg            # Ana platform görseli (16:9)
 │   └── sungur_d_tactical.jpg        # 3 parkurlu taktik harekat şeması (16:9)
 ├── config/
-│   └── params.yaml                  # Sensör, navigasyon ve PID kontrol parametreleri
+│   └── params.yaml                  # ROS 2 uyumlu V1.2 sensör, navigasyon, PID, RF & E-Stop parametreleri
 ├── docs/
-│   ├── PERCEPTION.md                # Görsel algılama, stereo derinlik ve LiDAR füzyonu
-│   ├── NAVIGATION.md                # Dinamik costmap ve A* yol planlama mimarisi
-│   ├── PROPULSION.md                # Çift T200 fırçasız itki ve PID kontrol tasarımı
-│   └── reports/                     # Simülasyon telemetri kayıtları (CSV & PNG)
+│   ├── PERCEPTION.md                # V1.2 RAL duba algılama, SOR/kümeleme ve 5-durumlu Marine EKF
+│   ├── NAVIGATION.md                # Ön-haritalamasız Rolling Costmap, Enhanced A*, LOS & ENU projeksiyonu
+│   ├── PROPULSION.md                # Çift T200 fırçasız itki, anti-windup PID & fiziksel/RF E-Stop
+│   └── reports/                     # Kapalı döngü simülasyon telemetri kayıtları (CSV & PNG)
 ├── scripts/
-│   ├── setup.sh                     # Ubuntu 22.04 + ROS 2 Humble ortam kurulum betiği
-│   └── telemetry_viewer.py          # Telemetri CSV analiz ve grafik oluşturma aracı
+│   ├── setup.sh                     # Ubuntu 22.04 + ROS 2 Humble + RF Wi-Fi kilidi kurulum betiği
+│   ├── run_mission_sim.py           # Uçtan uca kapalı döngü 3-parkur (P1->P2->P3 Kamikaze) simülatörü
+│   └── telemetry_viewer.py          # §3.3 Otonomi Videosu 3-panelli grafik & telemetri analiz aracı
 ├── src/
-│   ├── ida_description/             # Araç mekanik, URDF/Xacro ve simülasyon modeli
-│   ├── ida_perception/              # Kamera (YOLOv10) + LiDAR algılama paketi
-│   ├── ida_navigation/              # Waypoint, dinamik costmap ve yol planlama paketi
-│   └── ida_control/                 # PID, thruster tahsisi ve failsafe kontrol paketi
+│   ├── ida_description/urdf/        # SUNGUR-D katamaran URDF/Xacro modeli (1.30×0.90×0.65 m, 22 kg)
+│   ├── ida_perception/              # buoy_specs.py (RAL V1.2), lidar_filter.py (SOR), ekf_fusion.py
+│   ├── ida_navigation/              # geo_utils.py (dd.ddddddd), costmap.py, astar.py, los_guidance.py
+│   ├── ida_control/                 # pid.py, thruster_mixer.py (E-Stop kilitli), usv_simulator.py
+│   ├── ida_mission/                 # state_machine.py (otomatik 3-parkur & TS3 korumalı kamikaze)
+│   └── ida_logger/                  # competition_logger.py (20 dk USB 3-dosya kayıt & CSV doğrulayıcı)
+├── tests/
+│   └── test_sungur_d_stack.py       # Tüm modülleri ve kapalı döngü 3-parkur görevini doğrulayan pytest paketi
+├── package.xml                      # ROS 2 ament_python paket manifesti (sungur_d_autonomy)
+├── setup.py / pyproject.toml        # Python & ROS 2 derleme yapılandırması
+├── requirements.txt                 # Python bağımlılıkları
 ├── LICENSE                          # MIT Lisansı
 └── README.md                        # SUNGUR-D ana proje dokümantasyonu
 ```
@@ -337,13 +345,19 @@ chmod +x scripts/setup.sh
 > [!IMPORTANT]
 > Yarışma sahasında araç üstü **NVIDIA Jetson Orin Nano** üzerinde dahili Wi-Fi/Bluetooth donanımsal/yazılımsal olarak kapatılmalı (`sudo rfkill block all`) ve ROS 2 ağ trafiği araç içine sınırlandırılmalıdır (`export ROS_LOCALHOST_ONLY=1`).
 
-### 2. Telemetri Görselleştirme Aracı
-
-Örnek simülasyon telemetri verisini (`docs/reports/sim_telemetry_001.csv`) analiz edip grafik çıktısı almak için:
+### 2. Kapalı Döngü Simülasyon, Testler ve Telemetri Görselleştirme
 
 ```bash
-pip install pandas matplotlib
-python scripts/telemetry_viewer.py
+pip install -r requirements.txt
+
+# Tüm birim ve kapalı döngü entegrasyon testlerini çalıştır
+python -m pytest -v
+
+# 3-parkurlu TEKNOFEST 2026 kapalı döngü görev simülasyonunu çalıştır (CSV + costmap üretir)
+python scripts/run_mission_sim.py
+
+# §3.3 Otonomi Videosu 3-panelli (Hız/Yaw Setpoint + Thruster Kuvveti) grafiğini oluştur
+python scripts/telemetry_viewer.py --input docs/reports/sim_telemetry_001.csv --no-show
 ```
 
 <div align="center">
@@ -357,9 +371,9 @@ python scripts/telemetry_viewer.py
 ## 🗺️ Geliştirme Yol Haritası
 
 - [x] **Faz 1 — Sistem Mimarisi & Konsept Tasarım:** Katamaran gövde konsepti, donanım seçimi (Jetson Orin Nano, Pixhawk 6C, ZED 2i, RPLidar A3, 2× T200), şartname boşluk analizi ve **SUNGUR-D** kimlik dönüşümü.
-- [ ] **Faz 2 — ROS 2 Paket Altyapısı & Dijital İkiz:** `package.xml`/`setup.py`/`launch/` iskeleti, ROS 2 uyumlu `params.yaml`, URDF/Gazebo simülasyon dünyası ve 3-dosya veri kayıt paketi (`ida_logger`).
-- [ ] **Faz 3 — Otonomi Yığını & Parkur Algoritmaları:** Armut tip RAL duba algılama (YOLOv10s + LiDAR kümeleme), `dd.ddddddd` waypoint yükleyici, dinamik rolling costmap, Enhanced A\* + LOS, anti-windup PID ve Parkur-3 TS3 korumalı kamikaze durum makinesi.
-- [ ] **Faz 4 — Fiziksel Entegrasyon, Deniz Testleri & Yarışma Hazırlığı:** Fiziksel + RF güç kesici E-Stop, sub-GHz kanal testleri, Deniz Durumu-2 saha kalibrasyonu, 3 bölmeli **Otonomi Gösterimi Videosu (§3.3)** ve opsiyonel İHA hedef rölesi doğrulaması.
+- [x] **Faz 2 — ROS 2 Paket Altyapısı & Dijital İkiz:** `package.xml`/`setup.py`/`pyproject.toml`, ROS 2 uyumlu `params.yaml`, katamaran URDF/Xacro, 3-DOF simülatör ve 3-dosya veri kayıt paketi (`ida_logger`).
+- [x] **Faz 3 — Otonomi Yığını & Parkur Algoritmaları:** V1.2 RAL duba doğrulama, SOR/kümeleme, 5-durumlu Marine EKF, `dd.ddddddd` ENU yükleyici, dinamik rolling costmap, Enhanced A\* + LOS, anti-windup PID, E-Stop kilitli T200 mikser ve Parkur-3 TS3 korumalı durum makinesi (`pytest` doğrulamalı).
+- [ ] **Faz 4 — Fiziksel Entegrasyon, Deniz Testleri & Yarışma Hazırlığı:** Jetson Orin Nano + Pixhawk 6C donanım entegrasyonu, fiziksel + RF güç kesici E-Stop, sub-GHz kanal testleri, Deniz Durumu-2 saha kalibrasyonu, 3 bölmeli **Otonomi Gösterimi Videosu (§3.3)** ve opsiyonel İHA hedef rölesi doğrulaması.
 
 ---
 
