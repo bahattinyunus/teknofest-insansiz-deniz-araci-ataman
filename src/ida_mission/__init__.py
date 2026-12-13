@@ -1,4 +1,4 @@
-"""KORFEZ mission autonomy package: state machine, safety watchdog, and TEKNOFEST profiles."""
+"""ATAMAN mission autonomy package: state machine, safety watchdog, and TEKNOFEST profiles."""
 
 from .hybrid_autonomy import (
     AutonomyMode,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark suite for KORFEZ Costmap2D, EnhancedAStarPlanner, and LocalObstacleAvoidance.
+"""Benchmark suite for ATAMAN Costmap2D, EnhancedAStarPlanner, and LocalObstacleAvoidance.
 
 Measures costmap obstacle update + precomputed inflation latency, Enhanced A*
 planning latency, expanded nodes, and DWA local-planner control cycle latency
@@ -88,7 +88,7 @@ def run_benchmark() -> None:
     )
     sep = "-" * len(header)
 
-    print("\nKORFEZ Navigation & Costmap Benchmark")
+    print("\nATAMAN Navigation & Costmap Benchmark")
     print(sep)
     print(header)
     print(sep)

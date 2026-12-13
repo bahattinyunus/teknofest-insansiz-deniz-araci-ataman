@@ -1,4 +1,4 @@
-name: KORFEZ CI
+name: ATAMAN CI
 
 on:
   push:

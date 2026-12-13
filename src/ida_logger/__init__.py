@@ -1,4 +1,4 @@
-"""SUNGUR-D TEKNOFEST 2026 Mandatory 3-File USB Delivery Logger Package."""
+"""ATAMAN TEKNOFEST 2026 Mandatory 3-File USB Delivery Logger Package."""
 
 from .competition_logger import (
     CompetitionDataLogger,

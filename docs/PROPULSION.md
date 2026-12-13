@@ -1,4 +1,4 @@
-# SUNGUR-D — İtki, Kapalı Döngü Kontrol ve Güç Kesme Mimarisi
+# ATAMAN — İtki, Kapalı Döngü Kontrol ve Güç Kesme Mimarisi
 
 ## 1. Elektrikli İtki Sistemi (`src/ida_control/thruster_mixer.py`)
 - **Motorlar:** 2× **BlueRobotics T200 fırçasız (brushless)** su altı iticisi; köreltilmiş pervane uçları ve **parmak korumalı nozul** içinde.

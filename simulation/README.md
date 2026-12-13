@@ -1,8 +1,8 @@
-# KÖRFEZ Gazebo Simülasyon Ortamı / Gazebo Simulation Guide
+# ATAMAN Gazebo Simülasyon Ortamı / Gazebo Simulation Guide
 
-Bu dizin, **KÖRFEZ** otonom insansız deniz aracının (İDA) **Gazebo Garden / Ignition** tabanlı SDF 1.9 modelini ve **TEKNOFEST İDA** yarışma parkurunu içerir.
+Bu dizin, **ATAMAN** otonom insansız deniz aracının (İDA) **Gazebo Garden / Ignition** tabanlı SDF 1.9 modelini ve **TEKNOFEST İDA** yarışma parkurunu içerir.
 
-This directory contains the SDF 1.9 catamaran USV model for **KÖRFEZ** and the **TEKNOFEST İDA** marine competition arena for **Gazebo Garden / Ignition**.
+This directory contains the SDF 1.9 catamaran USV model for **ATAMAN** and the **TEKNOFEST İDA** marine competition arena for **Gazebo Garden / Ignition**.
 
 ---
 
@@ -11,7 +11,7 @@ This directory contains the SDF 1.9 catamaran USV model for **KÖRFEZ** and the 
 ```text
 simulation/
 ├── models/
-│   └── korfez/
+│   └── ataman/
 │       ├── model.config            # Gazebo model metadata (SDF 1.9)
 │       └── model.sdf               # Twin-hull catamaran, T200 thrusters & sensors
 ├── worlds/
@@ -23,7 +23,7 @@ simulation/
 
 ## 🚀 Simülasyonu Başlatma / Launching the Simulation
 
-Gazebo'nun `model://korfez` URI referansını çözebilmesi için `GZ_SIM_RESOURCE_PATH` ortam değişkenine `simulation/models` dizinini ekleyin:
+Gazebo'nun `model://ataman` URI referansını çözebilmesi için `GZ_SIM_RESOURCE_PATH` ortam değişkenine `simulation/models` dizinini ekleyin:
 
 ```bash
 # Ubuntu 22.04 + Gazebo Garden (gz sim)
@@ -41,11 +41,11 @@ ROS 2 Humble köprüsü (`ros_gz_bridge`) ile sensör/itki konularını bağlama
 
 ```bash
 ros2 run ros_gz_bridge parameter_bridge \
-  /korfez/rplidar_a3/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan \
-  /korfez/imu@sensor_msgs/msg/Imu[gz.msgs.IMU \
-  /korfez/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat \
-  /korfez/thrusters/left/cmd_thrust@std_msgs/msg/Float64]gz.msgs.Double \
-  /korfez/thrusters/right/cmd_thrust@std_msgs/msg/Float64]gz.msgs.Double
+  /ataman/rplidar_a3/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan \
+  /ataman/imu@sensor_msgs/msg/Imu[gz.msgs.IMU \
+  /ataman/gps/fix@sensor_msgs/msg/NavSatFix[gz.msgs.NavSat \
+  /ataman/thrusters/left/cmd_thrust@std_msgs/msg/Float64]gz.msgs.Double \
+  /ataman/thrusters/right/cmd_thrust@std_msgs/msg/Float64]gz.msgs.Double
 ```
 
 ---
@@ -56,12 +56,12 @@ ros2 run ros_gz_bridge parameter_bridge \
 
 | Bileşen / Component | SDF Link / Joint | Gazebo Tipi / Plugin | Gazebo Topic |
 | :--- | :--- | :--- | :--- |
-| **ZED2i Stereo Kamera** | `zed2i_camera_link` | `rgbd_camera` (1280×720, 30 Hz) | `/korfez/zed2i/rgbd` |
-| **RPLidar A3** | `rplidar_a3_link` | `gpu_lidar` (360°, 0.2–25 m, 10 Hz) | `/korfez/rplidar_a3/scan` |
-| **IMU** | `imu_link` | `imu` (100 Hz, Gaussian noise) | `/korfez/imu` |
-| **GPS (NavSat)** | `gps_link` | `navsat` (10 Hz, ENU WGS84) | `/korfez/gps/fix` |
-| **Sol T200 İtici (Port)** | `left_thruster_joint` | `gz::sim::systems::Thruster` | `/korfez/thrusters/left/cmd_thrust` |
-| **Sağ T200 İtici (Starboard)** | `right_thruster_joint` | `gz::sim::systems::Thruster` | `/korfez/thrusters/right/cmd_thrust` |
+| **ZED2i Stereo Kamera** | `zed2i_camera_link` | `rgbd_camera` (1280×720, 30 Hz) | `/ataman/zed2i/rgbd` |
+| **RPLidar A3** | `rplidar_a3_link` | `gpu_lidar` (360°, 0.2–25 m, 10 Hz) | `/ataman/rplidar_a3/scan` |
+| **IMU** | `imu_link` | `imu` (100 Hz, Gaussian noise) | `/ataman/imu` |
+| **GPS (NavSat)** | `gps_link` | `navsat` (10 Hz, ENU WGS84) | `/ataman/gps/fix` |
+| **Sol T200 İtici (Port)** | `left_thruster_joint` | `gz::sim::systems::Thruster` | `/ataman/thrusters/left/cmd_thrust` |
+| **Sağ T200 İtici (Starboard)** | `right_thruster_joint` | `gz::sim::systems::Thruster` | `/ataman/thrusters/right/cmd_thrust` |
 
 ---
 
@@ -71,7 +71,7 @@ Tüm parkur `config/params.yaml` içinde tanımlı `40 m × 40 m` geofence (`x �
 
 | Bölge / Zone | Açıklama / Description | Koordinatlar `(x, y)` [m] |
 | :--- | :--- | :--- |
-| **Başlangıç / Start Station** | `korfez` başlangıç konumu (`yaw = 0`) | `(3.0, 20.0)` |
+| **Başlangıç / Start Station** | `ataman` başlangıç konumu (`yaw = 0`) | `(3.0, 20.0)` |
 | **Parkur 1 — Gate 1 (GN1)** | Kırmızı (İskele) / Yeşil (Sancak) şamandıra kapısı | `(8.0, 22.0)` / `(8.0, 18.0)` |
 | **Parkur 1 — Gate 2 (GN1)** | Kırmızı / Yeşil şamandıra kapısı (hafif S-eğrisi) | `(13.0, 22.5)` / `(13.0, 18.5)` |
 | **Parkur 1 — Gate 3 (GN1)** | Kırmızı / Yeşil şamandıra kapısı | `(18.0, 22.0)` / `(18.0, 18.0)` |

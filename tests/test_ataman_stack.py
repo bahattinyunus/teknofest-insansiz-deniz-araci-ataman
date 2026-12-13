@@ -1,4 +1,4 @@
-"""Pytest suite for SUNGUR-D TEKNOFEST 2026 V1.2 Compliance Modules & 3-Course Simulation."""
+"""Pytest suite for ATAMAN TEKNOFEST 2026 V1.2 Compliance Modules & 3-Course Simulation."""
 
 from __future__ import annotations
 

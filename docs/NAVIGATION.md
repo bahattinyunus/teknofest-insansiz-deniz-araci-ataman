@@ -1,4 +1,4 @@
-# SUNGUR-D — Otonom Navigasyon ve Dinamik Yol Planlama
+# ATAMAN — Otonom Navigasyon ve Dinamik Yol Planlama
 
 ## 1. USB Waypoint Yükleme ve ENU Projeksiyonu (`src/ida_navigation/geo_utils.py`)
 - TEKNOFEST hakem çadırından alınan `dd.ddddddd` ondalık derece koordinat dosyası yerel metrik **ENU** düzlemine dönüştürülür.

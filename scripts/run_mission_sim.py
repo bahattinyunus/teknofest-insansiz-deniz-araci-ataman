@@ -1,4 +1,4 @@
-"""End-to-End Closed-Loop TEKNOFEST 2026 V1.2 3-Course Kamikaze Mission Simulator for SUNGUR-D."""
+"""End-to-End Closed-Loop TEKNOFEST 2026 V1.2 3-Course Kamikaze Mission Simulator for ATAMAN."""
 
 from __future__ import annotations
 
@@ -150,7 +150,7 @@ def run_full_simulation(output_csv: Path | None = None) -> dict:
 
 if __name__ == "__main__":
     result = run_full_simulation(output_csv=REPO_ROOT / "docs" / "reports" / "sim_telemetry_001.csv")
-    print("=== SUNGUR-D Closed-Loop TEKNOFEST 2026 3-Course Mission Simulation ===")
+    print("=== ATAMAN Closed-Loop TEKNOFEST 2026 3-Course Mission Simulation ===")
     for k, v in result.items():
         print(f"  {k}: {v}")
     if result["validation_errors"] or not result["target_engaged"]:

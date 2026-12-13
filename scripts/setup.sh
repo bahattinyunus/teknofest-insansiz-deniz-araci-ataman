@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# SUNGUR-D: USV ROS 2 Humble & Competition RF Compliance Setup Script (Ubuntu 22.04 / Jetson)
+# ATAMAN: USV ROS 2 Humble & Competition RF Compliance Setup Script (Ubuntu 22.04 / Jetson)
 set -euo pipefail
 
 COMPETITION_MODE="${1:-}"
 
-echo "=== [SUNGUR-D] Initializing Ubuntu 22.04 / ROS 2 Humble Environment ==="
+echo "=== [ATAMAN] Initializing Ubuntu 22.04 / ROS 2 Humble Environment ==="
 
 sudo apt-get update
 sudo apt-get install -y software-properties-common curl gnupg lsb-release python3-pip
@@ -45,7 +45,7 @@ rosdep update
 
 # TEKNOFEST 2026 §4.1 RF Compliance: Disable built-in 2.4/5.8 GHz Wi-Fi & Bluetooth
 if [ "$COMPETITION_MODE" = "--competition-mode" ]; then
-    echo "=== [SUNGUR-D] Enforcing TEKNOFEST RF Compliance (Disabling Wi-Fi & BT) ==="
+    echo "=== [ATAMAN] Enforcing TEKNOFEST RF Compliance (Disabling Wi-Fi & BT) ==="
     if command -v nmcli >/dev/null 2>&1; then
         sudo nmcli radio wifi off || true
     fi
@@ -55,4 +55,4 @@ if [ "$COMPETITION_MODE" = "--competition-mode" ]; then
     echo "Wi-Fi & Bluetooth disabled. Verify with: rfkill list"
 fi
 
-echo "=== [SUNGUR-D] Setup Complete ==="
+echo "=== [ATAMAN] Setup Complete ==="

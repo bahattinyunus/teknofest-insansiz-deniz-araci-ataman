@@ -1,4 +1,4 @@
-"""Validation test suite for KORFEZ Gazebo SDF simulation assets."""
+"""Validation test suite for ATAMAN Gazebo SDF simulation assets."""
 
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -7,8 +7,8 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SIM_DIR = REPO_ROOT / "simulation"
-MODEL_CONFIG_PATH = SIM_DIR / "models" / "korfez" / "model.config"
-MODEL_SDF_PATH = SIM_DIR / "models" / "korfez" / "model.sdf"
+MODEL_CONFIG_PATH = SIM_DIR / "models" / "ataman" / "model.config"
+MODEL_SDF_PATH = SIM_DIR / "models" / "ataman" / "model.sdf"
 WORLD_SDF_PATH = SIM_DIR / "worlds" / "teknofest_ida_arena.sdf"
 SIM_README_PATH = SIM_DIR / "README.md"
 
@@ -20,14 +20,14 @@ def _parse_xml(path: Path) -> ET.Element:
 
 
 class TestModelConfig:
-    """Validate simulation/models/korfez/model.config."""
+    """Validate simulation/models/ataman/model.config."""
 
     def test_model_config_valid_xml_and_metadata(self) -> None:
         root = _parse_xml(MODEL_CONFIG_PATH)
         assert root.tag == "model"
 
         name = root.findtext("name")
-        assert name == "korfez"
+        assert name == "ataman"
 
         sdf_el = root.find("sdf")
         assert sdf_el is not None
@@ -38,11 +38,11 @@ class TestModelConfig:
         assert author_name and "Arat Dynamics" in author_name
 
         description = root.findtext("description")
-        assert description and "KORFEZ" in description
+        assert description and "ATAMAN" in description
 
 
-class TestKorfezModelSdf:
-    """Validate simulation/models/korfez/model.sdf."""
+class TestATAMANModelSdf:
+    """Validate simulation/models/ataman/model.sdf."""
 
     @pytest.fixture(scope="class")
     def model_el(self) -> ET.Element:
@@ -51,7 +51,7 @@ class TestKorfezModelSdf:
         assert root.attrib.get("version") == "1.9"
         model = root.find("model")
         assert model is not None
-        assert model.attrib.get("name") == "korfez"
+        assert model.attrib.get("name") == "ataman"
         return model
 
     def test_catamaran_hull_links_and_mass(self, model_el: ET.Element) -> None:
@@ -166,16 +166,16 @@ class TestTeknofestArenaWorldSdf:
         models = {el.attrib.get("name"): el for el in world_el.findall("model")}
         assert "water_plane" in models
 
-    def test_korfez_included_at_start_station(self, world_el: ET.Element) -> None:
+    def test_ataman_included_at_start_station(self, world_el: ET.Element) -> None:
         includes = world_el.findall("include")
-        korfez_includes = [
+        ataman_includes = [
             inc
             for inc in includes
-            if "korfez" in (inc.findtext("uri") or "")
-            or inc.findtext("name") == "korfez"
+            if "ataman" in (inc.findtext("uri") or "")
+            or inc.findtext("name") == "ataman"
         ]
-        assert len(korfez_includes) == 1
-        pose = korfez_includes[0].findtext("pose")
+        assert len(ataman_includes) == 1
+        pose = ataman_includes[0].findtext("pose")
         assert pose is not None and len(pose.split()) == 6
 
     def test_parkur1_gn1_buoy_gates(self, world_el: ET.Element) -> None:
@@ -213,4 +213,4 @@ def test_simulation_readme_exists() -> None:
     assert SIM_README_PATH.exists()
     content = SIM_README_PATH.read_text(encoding="utf-8")
     assert "teknofest_ida_arena.sdf" in content
-    assert "korfez" in content
+    assert "ataman" in content

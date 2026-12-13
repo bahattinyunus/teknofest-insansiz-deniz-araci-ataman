@@ -1,4 +1,4 @@
-"""SUNGUR-D Telemetry Analyzer & TEKNOFEST §3.3 Autonomy Video Pane-2 Graph Generator."""
+"""ATAMAN Telemetry Analyzer & TEKNOFEST §3.3 Autonomy Video Pane-2 Graph Generator."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def visualize_telemetry(
     speed_col = "ground_speed" if "ground_speed" in df.columns else "velocity"
 
     fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
-    fig.suptitle(f"SUNGUR-D Telemetry & TEKNOFEST §3.3 Pane-2 Analysis — {csv_path.name}", fontsize=13, fontweight="bold")
+    fig.suptitle(f"ATAMAN Telemetry & TEKNOFEST §3.3 Pane-2 Analysis — {csv_path.name}", fontsize=13, fontweight="bold")
 
     # Panel 1: Ground Speed vs Speed Setpoint
     axes[0].plot(x_vals, df[speed_col], label="Actual Speed (m/s)", color="#0077b6", linewidth=2.0)
@@ -73,7 +73,7 @@ def visualize_telemetry(
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150)
 
-    print(f"=== SUNGUR-D Telemetry Summary ({csv_path.name}) ===")
+    print(f"=== ATAMAN Telemetry Summary ({csv_path.name}) ===")
     print(f"Samples        : {len(df)}")
     print(f"Max/Avg Speed  : {df[speed_col].max():.2f} / {df[speed_col].mean():.2f} m/s")
     if "voltage" in df.columns and "current" in df.columns:
@@ -91,7 +91,7 @@ def visualize_telemetry(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="SUNGUR-D Telemetry Viewer & TEKNOFEST §3.3 Graph Tool")
+    parser = argparse.ArgumentParser(description="ATAMAN Telemetry Viewer & TEKNOFEST §3.3 Graph Tool")
     parser.add_argument("--input", "-i", type=Path, default=DEFAULT_CSV, help="Input telemetry CSV path")
     parser.add_argument("--output", "-o", type=Path, default=None, help="Output PNG path")
     parser.add_argument("--no-show", action="store_true", help="Headless mode (save PNG without GUI window)")

@@ -53,8 +53,8 @@ class CompetitionDataLogger:
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         stamp = run_id or datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-        self.telemetry_csv_path = self.output_dir / f"sungur_telemetry_{stamp}.csv"
-        self.costmap_npz_path = self.output_dir / f"sungur_costmap_{stamp}.npz"
+        self.telemetry_csv_path = self.output_dir / f"ataman_telemetry_{stamp}.csv"
+        self.costmap_npz_path = self.output_dir / f"ataman_costmap_{stamp}.npz"
         self._records: List[TelemetryRecord] = []
         self._costmap_frames: List[np.ndarray] = []
         self._costmap_timestamps: List[str] = []

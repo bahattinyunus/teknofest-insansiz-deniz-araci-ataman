@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end closed-loop 3-parkur TEKNOFEST IDA simulation for KORFEZ.
+"""End-to-end closed-loop 3-parkur TEKNOFEST IDA simulation for ATAMAN.
 
 Simulates the full autonomous mission stack:
 - Parkur 1 (GEOMETRIC_GATE): Red/green buoy channel with EMA gate tracking,
@@ -474,7 +474,7 @@ def plot_mission_report(
         2, 1, figsize=(13, 9), gridspec_kw={"height_ratios": [1.35, 1.0]}
     )
     fig.suptitle(
-        "KORFEZ — End-to-End 3-Parkur TEKNOFEST IDA Hybrid Autonomy Simulation",
+        "ATAMAN — End-to-End 3-Parkur TEKNOFEST IDA Hybrid Autonomy Simulation",
         fontsize=13,
         fontweight="bold",
     )
@@ -661,7 +661,7 @@ def plot_mission_report(
 def print_scorecard(report: MissionSimReport) -> None:
     """Print a clean human-readable mission scorecard to stdout."""
     print("=" * 64)
-    print("KORFEZ TEKNOFEST IDA — FULL 3-PARKUR MISSION SCORECARD")
+    print("ATAMAN TEKNOFEST IDA — FULL 3-PARKUR MISSION SCORECARD")
     print("=" * 64)
     print(f"  Gates Cleared (Parkur 1) : {report.gates_cleared} / {report.total_gates}")
     print(f"  Parkur 1 -> 2 Handoff    : step {report.handoff_p1_p2_step} (warm costmap cells: {report.warm_cells_at_handoff})")
@@ -678,7 +678,7 @@ def print_scorecard(report: MissionSimReport) -> None:
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
     parser = argparse.ArgumentParser(
-        description="Run KORFEZ end-to-end 3-parkur TEKNOFEST IDA simulation."
+        description="Run ATAMAN end-to-end 3-parkur TEKNOFEST IDA simulation."
     )
     parser.add_argument("--steps", type=int, default=1600, help="Maximum simulation steps (dt=0.1s).")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for sensor noise.")

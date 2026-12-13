@@ -29,7 +29,7 @@
       </graded_buoyancy>
     </plugin>
 
-    <!-- Spherical Coordinates (Korfez Marine Test Basin Reference) -->
+    <!-- Spherical Coordinates (ATAMAN Marine Test Basin Reference) -->
     <spherical_coordinates>
       <surface_model>EARTH_WGS84</surface_model>
       <world_frame_orientation>ENU</world_frame_orientation>
@@ -86,11 +86,11 @@
     </model>
 
     <!-- =================================================================== -->
-    <!-- Start Station & KORFEZ USV Spawn                                  -->
+    <!-- Start Station & ATAMAN USV Spawn                                  -->
     <!-- =================================================================== -->
     <include>
-      <uri>model://korfez</uri>
-      <name>korfez</name>
+      <uri>model://ataman</uri>
+      <name>ataman</name>
       <pose>3.0 20.0 0.05 0 0 0</pose>
     </include>
 

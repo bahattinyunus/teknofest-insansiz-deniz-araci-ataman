@@ -10,7 +10,7 @@
 
 <br/><br/>
 
-# 🦅 SUNGUR-D
+# 🦅 ATAMAN
 ### *Denizlerin Keskin Görüşlü Otonom Muhafızı — TEKNOFEST İnsansız Deniz Aracı (İDA)*
 
 <br/>
@@ -24,12 +24,12 @@
 
 <br/>
 
-<img src="assets/sungur_d_hero.jpg" alt="SUNGUR-D Otonom Katamaran İnsansız Deniz Aracı" width="100%" />
+<img src="assets/ataman_hero.jpg" alt="ATAMAN Otonom Katamaran İnsansız Deniz Aracı" width="100%" />
 
 <br/><br/>
 
 <p>
-  <strong>SUNGUR-D</strong>, TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması için millî mühendislik disipliniyle geliştirilen;<br/>
+  <strong>ATAMAN</strong>, TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması için millî mühendislik disipliniyle geliştirilen;<br/>
   <strong>Deniz Durumu-2</strong> koşullarında tam otonom görev icra edebilen, <strong>%100 araç üstü sensör füzyonu</strong>,<br/>
   <strong>dinamik engel sakınma</strong> ve <strong>sıfır yanlış temas korumalı kamikaze angajman</strong> kabiliyetli katamaran İDA platformudur.
 </p>
@@ -53,7 +53,7 @@
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│  PLATFORM        : SUNGUR-D (Elektrikli Çift Gövdeli Otonom Katamaran İDA)             │
+│  PLATFORM        : ATAMAN (Elektrikli Çift Gövdeli Otonom Katamaran İDA)               │
 │  ŞARTNAME HEDEFİ : TEKNOFEST İDA 2026 (V1.2) / 2027 — Tam 3 Parkur + Opsiyonel İHA     │
 │  GELİŞTİRME FAZI : AKTİF GELİŞTİRME — Mimari, Dokümantasyon & ROS 2 Yazılım Yığını     │
 │  HESAP MİMARİSİ  : NVIDIA Jetson Orin Nano (%100 Onboard) + Pixhawk 6C (GNSS/IMU EKF)  │
@@ -69,7 +69,7 @@
 
 > *"Mavi Vatan'ın dinamik ve öngörülemez sularında; yalnızca komut alan değil, gören, idrak eden ve deterministik emniyet sınırları içinde karar veren bir otonomi."*
 
-**SUNGUR-D**, adını keskin görüşü ve hedef odaklı süzülüşüyle bilinen sungur doğanından alır. Deniz ortamı; dalga salınımı, güneş parıltısı (*sun glint*), yağmur, tuzlu su serpintisi ve sürekli değişen akıntı vektörleriyle kara ve hava robotiğinden kökten ayrılır. Bu gerçeklikten hareketle **SUNGUR-D** mimarisi üç temel mühendislik sütunu üzerine inşa edilmiştir:
+**ATAMAN**, adını Türk devlet ve denizcilik geleneğinde öncü liderliği, sarsılmaz kararlılığı ve bağımsız iradeyi simgeleyen *ataman* unvanından alır. Deniz ortamı; dalga salınımı, güneş parıltısı (*sun glint*), yağmur, tuzlu su serpintisi ve sürekli değişen akıntı vektörleriyle kara ve hava robotiğinden kökten ayrılır. Bu gerçeklikten hareketle **ATAMAN** mimarisi üç temel mühendislik sütunu üzerine inşa edilmiştir:
 
 1. **%100 Araç Üstü (Onboard) Hesaplama Egemenliği:** Görüntü işleme, sensör füzyonu, yerel haritalama ve otonomi karar mekanizmasının tamamı araç üzerindeki **NVIDIA Jetson Orin Nano** ve **Pixhawk 6C** üzerinde koşar. Yer Kontrol İstasyonuna (YKİ) hiçbir şekilde görüntü aktarımı yapılmaz; yasaklı frekanslara ihtiyaç duyulmaz.
 2. **Sıfır Müdahale & Deterministik Emniyet:** Parkur-1, Parkur-2 ve Parkur-3 arasındaki tüm geçişler kullanıcı müdahalesi olmadan otomatik olarak yönetilir. Fiziksel kırmızı acil durdurma butonu, uzaktan güç kesici RF kontaktör, batarya voltaj izleme ve watchdog korumaları sistemin çekirdeğine gömülüdür.
@@ -80,16 +80,16 @@
 ## 🎯 TEKNOFEST İDA Görev Profilleri & Puanlama Stratejisi (315 Puan)
 
 <div align="center">
-  <img src="assets/sungur_d_tactical.jpg" alt="SUNGUR-D TEKNOFEST İDA 3 Parkur Taktik Harekat Şeması" width="100%" />
+  <img src="assets/ataman_tactical.jpg" alt="ATAMAN TEKNOFEST İDA 3 Parkur Taktik Harekat Şeması" width="100%" />
   <br/>
-  <sub><i>Şekil 1: SUNGUR-D 3 Parkurlu Taktik Harekat Profili — (Sol) Parkur-1 Turuncu Kenar Dubası Slalomu · (Orta) Parkur-2 Sarı Engel Sakınma &amp; LiDAR Tarama · (Sağ) Parkur-3 Kamikaze Hedef Kilidi &amp; Kıyı İHA Rölesi</i></sub>
+  <sub><i>Şekil 1: ATAMAN 3 Parkurlu Taktik Harekat Profili — (Sol) Parkur-1 Turuncu Kenar Dubası Slalomu · (Orta) Parkur-2 Sarı Engel Sakınma &amp; LiDAR Tarama · (Sağ) Parkur-3 Kamikaze Hedef Kilidi &amp; Kıyı İHA Rölesi</i></sub>
 </div>
 
 <br/>
 
-**SUNGUR-D** görev yöneticisi, ödül sıralamasına girmek için zorunlu olan **Parkur-1 + Parkur-2** barajını yüksek güvenlik marjıyla aşmayı ve **145 puanlık Parkur-3 (+İHA)** etabında dereceye oynayacak hassasiyeti yakalamayı hedefler:
+**ATAMAN** görev yöneticisi, ödül sıralamasına girmek için zorunlu olan **Parkur-1 + Parkur-2** barajını yüksek güvenlik marjıyla aşmayı ve **145 puanlık Parkur-3 (+İHA)** etabında dereceye oynayacak hassasiyeti yakalamayı hedefler:
 
-| Bileşen | Maks. Puan | Ağırlık | Parkur / Hedef Unsuru (V1.2) | SUNGUR-D Otonomi & Kontrol Stratejisi |
+| Bileşen | Maks. Puan | Ağırlık | Parkur / Hedef Unsuru (V1.2) | ATAMAN Otonomi & Kontrol Stratejisi |
 | :--- | :---: | :---: | :--- | :--- |
 | **KTR — Kritik Tasarım Raporu** | **15** | %4,8 | Maks. 30 sayfa mühendislik raporu | Sistem mimarisi, mekanik/hidrodinamik analiz, güç/E-Stop şeması, RF planı ve test doğrulamaları |
 | **Parkur-1: Nokta Takibi** | **55** | %17,5 | **Turuncu (`RAL 2003`)** armut tip kenar dubaları | GNSS/IMU EKF + görsel/LiDAR kapı merkezleme + düşük gecikmeli yaw PID; geçiş sırasında dinamik costmap beslemesi |
@@ -102,7 +102,7 @@
 
 - **Parkur-1 — Nokta Takibi (`55 Puan`):**
   - USB ile `dd.ddddddd` ondalık derece formatında yüklenen görev noktaları yerel ENU koordinatlarına dönüştürülür.
-  - Şartname gereği görev noktaları her zaman iki kenar dubasının tam ortasında olmayabileceğinden ve dubalar deniz koşullarında sürüklenebileceğinden, **SUNGUR-D** sabit duba sayısına bağımlı kalmadan **Turuncu (RAL 2003)** armut tip kenar dubalarını algılayıp dinamik kapı merkezleme uygular.
+  - Şartname gereği görev noktaları her zaman iki kenar dubasının tam ortasında olmayabileceğinden ve dubalar deniz koşullarında sürüklenebileceğinden, **ATAMAN** sabit duba sayısına bağımlı kalmadan **Turuncu (RAL 2003)** armut tip kenar dubalarını algılayıp dinamik kapı merkezleme uygular.
 - **Parkur-2 — Engel Bulunan Ortamda Nokta Takibi (`100 Puan`):**
   - Parkur-1 bitiminde **hiçbir YKİ/RC komutu olmadan** otomatik olarak Parkur-2'ye geçilir.
   - Konumları önceden bilinmeyen **Sarı (RAL 1026)** armut tip engel dubaları, `SOR` + zamansal filtreli LiDAR ve stereo kamera füzyonuyla dinamik costmap'e işlenir. Aynı dubaya 30 sn sürekli temas (2 çarpma cezası) ve 40 sn parkur dışı kalma (2 çıkış cezası) riskine karşı koridor sınırı ve kurtarma (*recovery*) manevraları tanımlıdır.
@@ -114,7 +114,7 @@
 
 ## 🏛 Sistem Mimarisi & Bilişsel Topoloji
 
-**SUNGUR-D**, tüm algılama, haritalama, karar ve kontrol döngülerini **araç üzerinde** çalıştırır. Aşağıdaki mimari, donanım ve yazılım katmanları arasındaki deterministik veri ve emniyet akışını göstermektedir:
+**ATAMAN**, tüm algılama, haritalama, karar ve kontrol döngülerini **araç üzerinde** çalıştırır. Aşağıdaki mimari, donanım ve yazılım katmanları arasındaki deterministik veri ve emniyet akışını göstermektedir:
 
 ```mermaid
 graph TD
@@ -269,7 +269,7 @@ $$u[k] = K_p e[k] + I[k] + K_d \frac{e[k] - e[k-1]}{\Delta t}$$
 
 ## 🛡️ Şartname Uyumluluk & Emniyet Matrisi
 
-| Kategori | TEKNOFEST İDA Şartname Kriteri | SUNGUR-D Uyum & Uygulama Politikası |
+| Kategori | TEKNOFEST İDA Şartname Kriteri | ATAMAN Uyum & Uygulama Politikası |
 | :--- | :--- | :--- |
 | **Boyut & Ağırlık (§4.2)** | Gövde min `75×75×30 cm`, toplam maks `150×200×200 cm`, ağırlık **`< 50 kg`** | Katamaran gövde zarfı, yuvarlatılmış keskin kenarsız hatlar, en az 1 çeki demiri, iskele/sancak/kıç 3 bölgede ≥%50 boyutlu takım adı |
 | **Deniz & Hava Şartları (§4.1–4.2)** | **Deniz Durumu-2** ve yağmur altında kesintisiz görev | Sızdırmaz batarya ve aviyonik bölmeleri, IP66 ZED 2i, su geçirmez kubbe içi RPLidar A3, esnek gerinim azaltmalı yalıtımlı kablolama |
@@ -297,9 +297,9 @@ $$u[k] = K_p e[k] + I[k] + K_d \frac{e[k] - e[k-1]}{\Delta t}$$
 
 ```text
 teknofest-insansiz-deniz-araci-korfez/
-├── assets/                          # SUNGUR-D proje görselleri ve medya varlıkları
-│   ├── sungur_d_hero.jpg            # Ana platform görseli (16:9)
-│   └── sungur_d_tactical.jpg        # 3 parkurlu taktik harekat şeması (16:9)
+├── assets/                          # ATAMAN proje görselleri ve medya varlıkları
+│   ├── ataman_hero.jpg            # Ana platform görseli (16:9)
+│   └── ataman_tactical.jpg        # 3 parkurlu taktik harekat şeması (16:9)
 ├── config/
 │   └── params.yaml                  # ROS 2 uyumlu V1.2 sensör, navigasyon, PID, RF & E-Stop parametreleri
 ├── docs/
@@ -312,19 +312,19 @@ teknofest-insansiz-deniz-araci-korfez/
 │   ├── run_mission_sim.py           # Uçtan uca kapalı döngü 3-parkur (P1->P2->P3 Kamikaze) simülatörü
 │   └── telemetry_viewer.py          # §3.3 Otonomi Videosu 3-panelli grafik & telemetri analiz aracı
 ├── src/
-│   ├── ida_description/urdf/        # SUNGUR-D katamaran URDF/Xacro modeli (1.30×0.90×0.65 m, 22 kg)
+│   ├── ida_description/urdf/        # ATAMAN katamaran URDF/Xacro modeli (1.30×0.90×0.65 m, 22 kg)
 │   ├── ida_perception/              # buoy_specs.py (RAL V1.2), lidar_filter.py (SOR), ekf_fusion.py
 │   ├── ida_navigation/              # geo_utils.py (dd.ddddddd), costmap.py, astar.py, los_guidance.py
 │   ├── ida_control/                 # pid.py, thruster_mixer.py (E-Stop kilitli), usv_simulator.py
 │   ├── ida_mission/                 # state_machine.py (otomatik 3-parkur & TS3 korumalı kamikaze)
 │   └── ida_logger/                  # competition_logger.py (20 dk USB 3-dosya kayıt & CSV doğrulayıcı)
 ├── tests/
-│   └── test_sungur_d_stack.py       # Tüm modülleri ve kapalı döngü 3-parkur görevini doğrulayan pytest paketi
-├── package.xml                      # ROS 2 ament_python paket manifesti (sungur_d_autonomy)
+│   └── test_ataman_stack.py       # Tüm modülleri ve kapalı döngü 3-parkur görevini doğrulayan pytest paketi
+├── package.xml                      # ROS 2 ament_python paket manifesti (ataman_autonomy)
 ├── setup.py / pyproject.toml        # Python & ROS 2 derleme yapılandırması
 ├── requirements.txt                 # Python bağımlılıkları
 ├── LICENSE                          # MIT Lisansı
-└── README.md                        # SUNGUR-D ana proje dokümantasyonu
+└── README.md                        # ATAMAN ana proje dokümantasyonu
 ```
 
 ---
@@ -361,7 +361,7 @@ python scripts/telemetry_viewer.py --input docs/reports/sim_telemetry_001.csv --
 ```
 
 <div align="center">
-  <img src="docs/reports/sim_telemetry_001.png" alt="SUNGUR-D Örnek Telemetri Analiz Grafiği" width="85%" />
+  <img src="docs/reports/sim_telemetry_001.png" alt="ATAMAN Örnek Telemetri Analiz Grafiği" width="85%" />
   <br/>
   <sub><i>Şekil 2: <code>scripts/telemetry_viewer.py</code> ile üretilen örnek seyir hızı, yönelim ve güç profili çıktısı</i></sub>
 </div>
@@ -370,7 +370,7 @@ python scripts/telemetry_viewer.py --input docs/reports/sim_telemetry_001.csv --
 
 ## 🗺️ Geliştirme Yol Haritası
 
-- [x] **Faz 1 — Sistem Mimarisi & Konsept Tasarım:** Katamaran gövde konsepti, donanım seçimi (Jetson Orin Nano, Pixhawk 6C, ZED 2i, RPLidar A3, 2× T200), şartname boşluk analizi ve **SUNGUR-D** kimlik dönüşümü.
+- [x] **Faz 1 — Sistem Mimarisi & Konsept Tasarım:** Katamaran gövde konsepti, donanım seçimi (Jetson Orin Nano, Pixhawk 6C, ZED 2i, RPLidar A3, 2× T200), şartname boşluk analizi ve **ATAMAN** kimlik dönüşümü.
 - [x] **Faz 2 — ROS 2 Paket Altyapısı & Dijital İkiz:** `package.xml`/`setup.py`/`pyproject.toml`, ROS 2 uyumlu `params.yaml`, katamaran URDF/Xacro, 3-DOF simülatör ve 3-dosya veri kayıt paketi (`ida_logger`).
 - [x] **Faz 3 — Otonomi Yığını & Parkur Algoritmaları:** V1.2 RAL duba doğrulama, SOR/kümeleme, 5-durumlu Marine EKF, `dd.ddddddd` ENU yükleyici, dinamik rolling costmap, Enhanced A\* + LOS, anti-windup PID, E-Stop kilitli T200 mikser ve Parkur-3 TS3 korumalı durum makinesi (`pytest` doğrulamalı).
 - [ ] **Faz 4 — Fiziksel Entegrasyon, Deniz Testleri & Yarışma Hazırlığı:** Jetson Orin Nano + Pixhawk 6C donanım entegrasyonu, fiziksel + RF güç kesici E-Stop, sub-GHz kanal testleri, Deniz Durumu-2 saha kalibrasyonu, 3 bölmeli **Otonomi Gösterimi Videosu (§3.3)** ve opsiyonel İHA hedef rölesi doğrulaması.
@@ -378,7 +378,7 @@ python scripts/telemetry_viewer.py --input docs/reports/sim_telemetry_001.csv --
 ---
 
 <div align="center">
-  <p><i>Millî Teknoloji Hamlesi yolunda, denizlerin keskin görüşlü otonom muhafızı: <strong>SUNGUR-D</strong></i> 🇹🇷</p>
+  <p><i>Millî Teknoloji Hamlesi yolunda, denizlerin keskin görüşlü otonom muhafızı: <strong>ATAMAN</strong></i> 🇹🇷</p>
 </div>
 
 ---

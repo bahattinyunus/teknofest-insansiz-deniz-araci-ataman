@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<!-- SUNGUR-D Catamaran USV URDF/Xacro (TEKNOFEST 2026 V1.2 Compliant: 1.30 x 0.90 x 0.65 m, 22 kg) -->
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="sungur_d">
+<!-- ATAMAN Catamaran USV URDF/Xacro (TEKNOFEST 2026 V1.2 Compliant: 1.30 x 0.90 x 0.65 m, 22 kg) -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ataman">
 
   <xacro:property name="hull_length" value="1.30"/>
   <xacro:property name="hull_width" value="0.22"/>

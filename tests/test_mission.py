@@ -1,4 +1,4 @@
-"""Comprehensive unit tests for KORFEZ mission autonomy, watchdog, profiles, and telemetry CLI."""
+"""Comprehensive unit tests for ATAMAN mission autonomy, watchdog, profiles, and telemetry CLI."""
 
 from __future__ import annotations
 

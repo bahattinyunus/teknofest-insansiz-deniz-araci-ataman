@@ -1,4 +1,4 @@
-"""Hybrid autonomy controller integrating Parkur 1/2/3 navigation for KORFEZ.
+"""Hybrid autonomy controller integrating Parkur 1/2/3 navigation for ATAMAN.
 
 Combines:
 - **Parkur 1 (GEOMETRIC_GATE)**: Low-latency deterministic red/green buoy gate
@@ -61,7 +61,7 @@ from .state_machine import (
 
 
 class AutonomyMode(Enum):
-    """Operational autonomy modes for the KORFEZ hybrid controller."""
+    """Operational autonomy modes for the ATAMAN hybrid controller."""
 
     GEOMETRIC_GATE = "GEOMETRIC_GATE"
     COSTMAP_ASTAR = "COSTMAP_ASTAR"
@@ -128,7 +128,7 @@ class ControlTickResult:
 
 
 class HybridAutonomyController:
-    """Unified 3-parkur hybrid autonomy controller for KORFEZ USV."""
+    """Unified 3-parkur hybrid autonomy controller for ATAMAN USV."""
 
     def __init__(
         self,

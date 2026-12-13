@@ -1,4 +1,4 @@
-"""KORFEZ Autonomous Surface Vehicle navigation and costmap package."""
+"""ATAMAN Autonomous Surface Vehicle navigation and costmap package."""
 
 from .astar import EnhancedAStarPlanner, PlanResult
 from .geo_utils import GeoPoint, LocalENUProjector, load_usb_waypoints

@@ -3,14 +3,14 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "korfez-ida"
+name = "ataman-ida"
 version = "1.0.0"
-description = "KORFEZ Autonomous Unmanned Surface Vehicle (TEKNOFEST IDA) Autonomy Stack"
+description = "ATAMAN Autonomous Unmanned Surface Vehicle (TEKNOFEST IDA) Autonomy Stack"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "KORFEZ Autonomy Team" },
+    { name = "ATAMAN Autonomy Team" },
 ]
 keywords = ["usv", "autonomous-surface-vehicle", "teknofest", "robotics", "navigation"]
 dependencies = [

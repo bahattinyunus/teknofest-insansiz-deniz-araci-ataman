@@ -1,4 +1,4 @@
-"""ROS2 Humble perception & sensor-fusion node for KORFEZ USV.
+"""ROS2 Humble perception & sensor-fusion node for ATAMAN USV.
 
 Wraps the pure-Python perception algorithms from ``ida_perception``:
 - ``polar_to_cartesian`` + ``StatisticalOutlierRemoval`` + ``TemporalPersistenceFilter``
@@ -11,9 +11,9 @@ ROS2 Interfaces (when ``ROS2_AVAILABLE`` is True):
     - ``/imu/data`` (``sensor_msgs/msg/Imu``)
     - ``/zed2i/buoys`` (``std_msgs/msg/String`` JSON array of buoy detections)
 - Publishers:
-    - ``/korfez/filtered_obstacles`` (``sensor_msgs/msg/PointCloud2``)
-    - ``/korfez/odometry`` (``nav_msgs/msg/Odometry``)
-    - ``/korfez/active_gate`` (``geometry_msgs/msg/PoseStamped``)
+    - ``/ataman/filtered_obstacles`` (``sensor_msgs/msg/PointCloud2``)
+    - ``/ataman/odometry`` (``nav_msgs/msg/Odometry``)
+    - ``/ataman/active_gate`` (``geometry_msgs/msg/PoseStamped``)
 """
 
 from __future__ import annotations
@@ -80,12 +80,12 @@ def _yaw_to_quat(yaw: float) -> tuple[float, float, float, float]:
     return (0.0, 0.0, float(math.sin(half)), float(math.cos(half)))
 
 
-class KorfezPerceptionNode(_RosNode):
+class ATAMANPerceptionNode(_RosNode):
     """ROS2 perception node with decoupled pure-Python processing methods."""
 
     def __init__(
         self,
-        node_name: str = "korfez_perception_node",
+        node_name: str = "ataman_perception_node",
         *,
         range_min: float = 0.20,
         range_max: float = 25.0,
@@ -150,13 +150,13 @@ class KorfezPerceptionNode(_RosNode):
         )
 
         self.obstacles_pub = self.create_publisher(
-            PointCloud2, "/korfez/filtered_obstacles", 10
+            PointCloud2, "/ataman/filtered_obstacles", 10
         )
         self.odom_pub = self.create_publisher(
-            Odometry, "/korfez/odometry", 20
+            Odometry, "/ataman/odometry", 20
         )
         self.gate_pub = self.create_publisher(
-            PoseStamped, "/korfez/active_gate", 10
+            PoseStamped, "/ataman/active_gate", 10
         )
 
     # ------------------------------------------------------------------
@@ -365,13 +365,13 @@ class KorfezPerceptionNode(_RosNode):
 
 
 def main(args: list[str] | None = None) -> None:  # pragma: no cover
-    """ROS2 entry point for ``KorfezPerceptionNode``."""
+    """ROS2 entry point for ``ATAMANPerceptionNode``."""
     if not ROS2_AVAILABLE:
         raise RuntimeError(
             "ROS2 (rclpy) is not installed in this Python environment."
         )
     rclpy.init(args=args)
-    node = KorfezPerceptionNode()
+    node = ATAMANPerceptionNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

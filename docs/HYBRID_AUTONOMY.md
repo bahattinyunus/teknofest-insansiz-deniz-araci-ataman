@@ -13,7 +13,7 @@ TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması, birbirinden farklı algı
 2. **Parkur 2 (Engel Parkuru):** Yoğun statik/dinamik engeller arasında küresel rota planlama ve yerel engel sakınma.
 3. **Parkur 3 (Hassas Yanaşma):** Düşük hızda, yüksek konum ve baş açısı hassasiyetiyle hedef iskeleye yumuşak yanaşma.
 
-Tek bir planlama paradigmasının (ör. tüm parkurlarda yalnızca A* + Costmap veya yalnızca reaktif PID) kullanılması gereksiz gecikme, ızgara kuantizasyon salınımı ya da karmaşık engellerde yerel minimuma sıkışma sorunlarına yol açar. **KÖRFEZ Hibrit Görev Mimarisi**, her parkur için en uygun kontrol stratejisini seçerken arka planda tüm algılama ve haritalama katmanlarını sürekli güncel tutar.
+Tek bir planlama paradigmasının (ör. tüm parkurlarda yalnızca A* + Costmap veya yalnızca reaktif PID) kullanılması gereksiz gecikme, ızgara kuantizasyon salınımı ya da karmaşık engellerde yerel minimuma sıkışma sorunlarına yol açar. **ATAMAN Hibrit Görev Mimarisi**, her parkur için en uygun kontrol stratejisini seçerken arka planda tüm algılama ve haritalama katmanlarını sürekli güncel tutar.
 
 ```mermaid
 flowchart TD

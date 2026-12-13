@@ -1,4 +1,4 @@
-# SUNGUR-D — Algılama ve Sensör Füzyonu (TEKNOFEST 2026 V1.2)
+# ATAMAN — Algılama ve Sensör Füzyonu (TEKNOFEST 2026 V1.2)
 
 ## 1. Stereo Görsel Algılama ve V1.2 Duba Sınıflandırması
 - **Kamera:** Stereolabs **ZED 2i** (IP66 sızdırmaz, `1280×720 @ 30 FPS`).
