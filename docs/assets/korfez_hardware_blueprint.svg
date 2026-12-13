@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="KÖRFEZ Twin-Hull Catamaran Hardware Blueprint">
+  <defs>
+    <linearGradient id="bpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06101F"/>
+      <stop offset="100%" stop-color="#0C1C36"/>
+    </linearGradient>
+    <pattern id="bpGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E3A5F" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+    <linearGradient id="pontoonFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13294B"/>
+      <stop offset="100%" stop-color="#1D3E6E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Blueprint Canvas -->
+  <rect width="1200" height="520" rx="12" fill="url(#bpBg)"/>
+  <rect width="1200" height="520" rx="12" fill="url(#bpGrid)"/>
+  <rect x="1.5" y="1.5" width="1197" height="517" rx="11" fill="none" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Header Bar -->
+  <text x="36" y="42" fill="#38BDF8" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2">TECHNICAL BLUEPRINT // KÖRFEZ CATAMARAN USV (1.20m × 0.85m · 18.0 kg)</text>
+  <line x1="36" y1="54" x2="1164" y2="54" stroke="#1E3A5F" stroke-width="1"/>
+
+  <!-- Centerline & Dimension Guides -->
+  <line x1="340" y1="275" x2="860" y2="275" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="8 5"/>
+  <!-- Length Dimension -->
+  <line x1="400" y1="445" x2="800" y2="445" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="400" y1="437" x2="400" y2="453" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="800" y1="437" x2="800" y2="453" stroke="#64748B" stroke-width="1.2"/>
+  <text x="600" y="468" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="12">LOA: 1.20 m (Katamaran Gövde)</text>
+
+  <!-- Beam Dimension -->
+  <line x1="348" y1="145" x2="348" y2="405" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="340" y1="145" x2="356" y2="145" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="340" y1="405" x2="356" y2="405" stroke="#64748B" stroke-width="1.2"/>
+  <text x="328" y="280" text-anchor="middle" transform="rotate(-90 328 280)" fill="#94A3B8" font-family="Consolas, monospace" font-size="12">BEAM: 0.85 m</text>
+
+  <!-- Twin-Hull Catamaran CAD Drawing -->
+  <!-- Port (Top) Pontoon -->
+  <path d="M 400 145 L 725 145 C 770 145 800 162 800 175 C 800 188 770 205 725 205 L 400 205 Z"
+        fill="url(#pontoonFill)" stroke="#38BDF8" stroke-width="2"/>
+  <!-- Starboard (Bottom) Pontoon -->
+  <path d="M 400 345 L 725 345 C 770 345 800 362 800 375 C 800 388 770 405 725 405 L 400 405 Z"
+        fill="url(#pontoonFill)" stroke="#38BDF8" stroke-width="2"/>
+
+  <!-- Cross-Beams -->
+  <rect x="470" y="205" width="22" height="140" fill="#162E52" stroke="#38BDF8" stroke-width="1.2"/>
+  <rect x="678" y="205" width="22" height="140" fill="#162E52" stroke="#38BDF8" stroke-width="1.2"/>
+
+  <!-- Watertight Central Electronics Bay -->
+  <rect x="492" y="212" width="186" height="126" rx="10" fill="#0B192E" stroke="#00E5FF" stroke-width="2"/>
+
+  <!-- Jetson Orin Nano Module -->
+  <rect x="510" y="226" width="64" height="44" rx="4" fill="#0F2D24" stroke="#00E676" stroke-width="1.5"/>
+  <text x="542" y="252" text-anchor="middle" fill="#00E676" font-family="Consolas, monospace" font-size="10" font-weight="700">JETSON</text>
+
+  <!-- Pixhawk 6C -->
+  <rect x="510" y="280" width="64" height="42" rx="4" fill="#2A1D0D" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="542" y="305" text-anchor="middle" fill="#FBBF24" font-family="Consolas, monospace" font-size="10" font-weight="700">PIXHAWK</text>
+
+  <!-- 4S LiPo Isolated Battery Pack -->
+  <rect x="590" y="280" width="72" height="42" rx="4" fill="#2B1222" stroke="#F43F5E" stroke-width="1.5"/>
+  <text x="626" y="305" text-anchor="middle" fill="#FDA4AF" font-family="Consolas, monospace" font-size="10" font-weight="700">4S LiPo</text>
+
+  <!-- RPLidar A3 Mast -->
+  <circle cx="626" cy="248" r="22" fill="#071B30" stroke="#00E5FF" stroke-width="2"/>
+  <circle cx="626" cy="248" r="10" fill="#00E5FF" fill-opacity="0.3" stroke="#00E5FF" stroke-width="1.2"/>
+  <circle cx="626" cy="248" r="3" fill="#00E5FF"/>
+
+  <!-- ZED 2i Stereo Camera -->
+  <rect x="692" y="246" width="18" height="58" rx="4" fill="#0EA5E9" stroke="#E0F2FE" stroke-width="1.5"/>
+  <circle cx="701" cy="259" r="3.5" fill="#050B16"/>
+  <circle cx="701" cy="291" r="3.5" fill="#050B16"/>
+
+  <!-- Dual T200 Thrusters (0.60m spacing) -->
+  <rect x="372" y="160" width="28" height="30" rx="4" fill="#064E3B" stroke="#00FF9C" stroke-width="1.8"/>
+  <rect x="372" y="360" width="28" height="30" rx="4" fill="#064E3B" stroke="#00FF9C" stroke-width="1.8"/>
+
+  <!-- Callouts Left Side -->
+  <!-- T200 Thrusters -->
+  <polyline points="372,175 290,115 268,115" fill="none" stroke="#00FF9C" stroke-width="1.4"/>
+  <circle cx="372" cy="175" r="3.5" fill="#00FF9C"/>
+  <rect x="36" y="88" width="232" height="56" rx="6" fill="#0A1B33" stroke="#00FF9C" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="50" y="110" fill="#00FF9C" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">2× BlueRobotics T200</text>
+  <text x="50" y="130" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">5.1 kgf @ 16V · 0.60m Açıklık</text>
+
+  <!-- Jetson + Pixhawk -->
+  <polyline points="510,248 290,235 268,235" fill="none" stroke="#FBBF24" stroke-width="1.4"/>
+  <circle cx="510" cy="248" r="3.5" fill="#FBBF24"/>
+  <rect x="36" y="205" width="232" height="62" rx="6" fill="#0A1B33" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="50" y="227" fill="#FBBF24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Jetson Orin Nano + Pixhawk 6C</text>
+  <text x="50" y="246" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">GPU: YOLOv10s FP16 + ZED2i</text>
+  <text x="50" y="260" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">CPU: EKF + Nav2 + Hybrid FSM</text>
+
+  <!-- 4S LiPo -->
+  <polyline points="590,312 290,375 268,375" fill="none" stroke="#F43F5E" stroke-width="1.4"/>
+  <circle cx="590" cy="312" r="3.5" fill="#F43F5E"/>
+  <rect x="36" y="346" width="232" height="62" rx="6" fill="#0A1B33" stroke="#F43F5E" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="50" y="368" fill="#FDA4AF" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">4S LiPo İzole Güç Veriyolu</text>
+  <text x="50" y="387" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">16.0V Nominal · 14.4V RTH</text>
+  <text x="50" y="401" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">13.6V Failsafe · Kill Switch</text>
+
+  <!-- Callouts Right Side -->
+  <!-- RPLidar A3 -->
+  <polyline points="648,242 895,120 924,120" fill="none" stroke="#00E5FF" stroke-width="1.4"/>
+  <circle cx="648" cy="242" r="3.5" fill="#00E5FF"/>
+  <rect x="924" y="90" width="240" height="62" rx="6" fill="#0A1B33" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="938" y="112" fill="#00E5FF" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">RPLidar A3 (360° Lazer)</text>
+  <text x="938" y="131" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">0.2–25.0 m · 10 Hz Tarama</text>
+  <text x="938" y="145" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">SOR + Temporal Gürültü Filtresi</text>
+
+  <!-- ZED 2i -->
+  <polyline points="710,275 895,275 924,275" fill="none" stroke="#38BDF8" stroke-width="1.4"/>
+  <circle cx="710" cy="275" r="3.5" fill="#38BDF8"/>
+  <rect x="924" y="244" width="240" height="62" rx="6" fill="#0A1B33" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="938" y="266" fill="#38BDF8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">ZED 2i Stereo Kamera</text>
+  <text x="938" y="285" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">1280×720 @ 30 FPS · RGB-D</text>
+  <text x="938" y="299" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">Kırmızı/Yeşil Şamandıra &amp; Kapı</text>
+
+  <!-- Hydrodynamics -->
+  <polyline points="770,382 895,412 924,412" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+  <circle cx="770" cy="382" r="3.5" fill="#A78BFA"/>
+  <rect x="924" y="382" width="240" height="62" rx="6" fill="#0A1B33" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="938" y="404" fill="#C4B5FD" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">3-DOF Katamaran Dinamiği</text>
+  <text x="938" y="423" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">Max Hız: 1.5 m/s · Marj: 0.5 m</text>
+  <text x="938" y="437" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11">Gazebo Garden SDF 1.9 Modeli</text>
+</svg>
