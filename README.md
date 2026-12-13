@@ -363,22 +363,6 @@ python scripts/telemetry_viewer.py
 
 ---
 
-## 👨‍💻 Proje Sorumlusu & Katkı
-
-<div align="left">
-
-**Bahattin Yunus Çetin**  
-*IT Architect | Mühendislik & Otonom Sistemler (Trabzon Of)*
-
-[![GitHub](https://img.shields.io/badge/GitHub-bahattinyunus-181717?style=for-the-badge&logo=github)](https://github.com/bahattinyunus)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Bahattin%20Yunus%20Çetin-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/bahattinyunus/)
-
-</div>
-
-Katkıda bulunmak için **Pull Request** gönderebilir veya teknik önerileriniz için **Issue** açabilirsiniz.
-
----
-
 <div align="center">
   <p><i>Millî Teknoloji Hamlesi yolunda, denizlerin keskin görüşlü otonom muhafızı: <strong>SUNGUR-D</strong></i> 🇹🇷</p>
 </div>
