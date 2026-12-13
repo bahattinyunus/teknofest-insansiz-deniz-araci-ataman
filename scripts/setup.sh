@@ -1,5 +1,5 @@
 #!/bin/bash
-# Project Aegis: USV Setup Script
+# SUNGUR-D: USV Setup Script
 
 echo "--- Initializing USV Environment ---"
 
