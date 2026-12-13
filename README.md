@@ -25,7 +25,7 @@
 
 ---
 
-[📖 Dokümantasyon](docs/) | [ Algılama](docs/PERCEPTION.md) | [ Navigasyon](docs/NAVIGATION.md) | [⚙️ İtki](docs/PROPULSION.md) | [💻 Kaynak Kod](src/)
+[📖 Dokümantasyon](docs/) | [🏛 Mimari](docs/ARCHITECTURE.md) | [🔀 Hibrit Otonomi](docs/HYBRID_AUTONOMY.md) | [🧠 Algılama](docs/PERCEPTION.md) | [🗺 Navigasyon](docs/NAVIGATION.md) | [⚙️ İtki](docs/PROPULSION.md) | [💻 Kaynak Kod](src/)
 
 </div>
 
@@ -152,17 +152,23 @@ teknofest_insansiz_deniz_araci/
 │   ├── ida_navigation/      # 2-katmanlı Costmap, O(1) Inflation, Enhanced A* & Local Planner
 │   ├── ida_perception/      # SOR & Zamansal Lidar Filtresi, 5-Durumlu Marine EKF, Şamandıra Kapı Tespiti
 │   ├── ida_control/         # Anti-Windup PID, T200 Diferansiyel Mikser, 3-DOF Katamaran Simülatörü
-│   ├── ida_mission/         # Görev Durum Makinesi, Safety Watchdog, Batarya & Geofence Koruması
+│   ├── ida_mission/         # Hibrit Görev Mimarisi, Durum Makinesi, Safety Watchdog, Batarya & Geofence
+│   ├── ida_ros2/            # ROS2 Humble düğüm sarmalayıcıları ve topic/TF2 köprüleri
 │   └── ida_description/     # URDF / Gövde tanımları
+├── launch/                  # ROS2 Humble bringup ve simülasyon başlatma dosyaları
+├── simulation/              # Gazebo Garden dünyaları, parkur modelleri ve simülasyon yapılandırmaları
 ├── config/
 │   ├── params.yaml          # Merkezi algılama, navigasyon, kontrol ve görev parametreleri
 │   └── nav2_costmap.yaml    # ROS2 Nav2 uyumlu global/local costmap yapılandırması
 ├── docs/
+│   ├── ARCHITECTURE.md      # Uçtan uca ROS2 topic/TF ağacı, donanım & güç izolasyonu, Jetson dağıtımı
+│   ├── HYBRID_AUTONOMY.md   # Parkur 1/2/3 Hibrit Görev Mimarisi ve gerçek su gürültü korumaları
 │   ├── NAVIGATION.md        # Costmap, Enhanced A*, Jetson CPU analizi ve gerçek su değerlendirmeleri
 │   ├── PERCEPTION.md        # ZED 2i/YOLOv10, Lidar SOR, Marine EKF ve kapı tespiti
 │   ├── PROPULSION.md        # PID, T200 mikser (deadband/slew-rate/voltaj) ve 3-DOF dinamik model
 │   └── reports/             # Simülasyon telemetri kayıtları ve analiz grafikleri
 ├── scripts/
+│   ├── run_full_mission_sim.py  # Parkur 1-2-3 uçtan uca Hibrit Otonomi tam görev simülasyonu
 │   ├── benchmark_navigation.py  # Enhanced A* + Costmap performans ve gecikme kıyaslama aracı
 │   ├── telemetry_viewer.py      # Simülasyon telemetri görselleştirme aracı
 │   └── setup.sh                 # Ortam kurulum betiği
@@ -203,6 +209,21 @@ pytest -v
 # Enhanced A* + 2-katmanlı Costmap gecikme ve düğüm genişletme benchmark'ı
 python scripts/benchmark_navigation.py
 ```
+
+### 🌊 Uçtan Uca Simülasyon & ROS2 Bringup
+
+Parkur 1 (GN1 Şamandıra Kanalı), Parkur 2 (Engel Parkuru) ve Parkur 3 (Hassas Yanaşma) aşamalarını kapsayan [Hibrit Görev Mimarisi](docs/HYBRID_AUTONOMY.md) tek komutla uçtan uca doğrulanabilir:
+
+```bash
+# Başsız (headless / CI uyumlu) uçtan uca tam görev simülasyonu
+python scripts/run_full_mission_sim.py --no-show
+
+# ROS2 Humble üzerinde SUNGUR-D düğümlerini başlatma (launch/ ve src/ida_ros2/)
+source install/setup.bash
+ros2 launch launch/sungur_bringup.launch.py
+```
+
+> Detaylı ROS2 topic/TF2 topolojisi, donanım/güç izolasyonu ve Jetson Orin Nano saha kurulumu için [Sistem Mimarisi](docs/ARCHITECTURE.md) dokümanını inceleyin.
 
 ---
 

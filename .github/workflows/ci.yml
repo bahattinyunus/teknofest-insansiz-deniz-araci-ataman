@@ -31,7 +31,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run pytest suite
-        run: python -m pytest
+        run: python -m pytest -v
+
+      - name: Run full hybrid mission simulation (headless)
+        run: python scripts/run_full_mission_sim.py --no-show
+
+      - name: Run navigation benchmark
+        run: python scripts/benchmark_navigation.py
 
       - name: Verify headless telemetry viewer
         run: |

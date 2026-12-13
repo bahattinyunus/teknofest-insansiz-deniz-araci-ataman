@@ -36,6 +36,7 @@ include = [
     "ida_perception*",
     "ida_control*",
     "ida_mission*",
+    "ida_ros2*",
 ]
 
 [tool.pytest.ini_options]

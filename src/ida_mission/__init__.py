@@ -1,5 +1,11 @@
 """SUNGUR-D mission autonomy package: state machine, safety watchdog, and TEKNOFEST profiles."""
 
+from .hybrid_autonomy import (
+    AutonomyMode,
+    ControlTickResult,
+    HybridAutonomyConfig,
+    HybridAutonomyController,
+)
 from .mission_profiles import (
     AutonomousDockingMission,
     BuoyChannelMission,
@@ -27,12 +33,16 @@ from .state_machine import (
 )
 
 __all__ = [
+    "AutonomyMode",
     "AutonomousDockingMission",
     "BuoyChannelMission",
     "BuoyGate",
+    "ControlTickResult",
     "DockingTarget",
     "DynamicObstacle",
     "Geofence",
+    "HybridAutonomyConfig",
+    "HybridAutonomyController",
     "MissionAction",
     "MissionProfile",
     "MissionProgress",
