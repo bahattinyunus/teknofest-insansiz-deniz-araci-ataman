@@ -428,7 +428,7 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 
 <img src="./assets/ataman-identity.svg" width="100%" alt="ATAMAN — Otonom İnsansız Deniz Aracı" />
 
-<br/><br/>
+<br/><br/><br/>
 
 <p>
   <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a>
