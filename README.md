@@ -425,8 +425,8 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 
 <!-- ARAT-DYNAMICS-BRAND -->
 <div align="center">
-<img src="./assets/arat-dynamics-footer.svg" width="100%" alt="ATAMAN — Arat Dynamics" />
+<img src="./assets/teknofest-project-footer.svg" width="100%" alt="teknofest-insansiz-deniz-araci-ataman — TEKNOFEST Arat Dynamics" />
 <br/>
-<sub><a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> · <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> · Building What Comes Next · <a href="#readme">↑ Başa Dön</a></sub>
+<sub><a href="https://www.teknofest.org/"><strong>TEKNOFEST</strong></a> · <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> · <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a> · <a href="#readme">↑ Başa Dön</a></sub>
 </div>
 <!-- /ARAT-DYNAMICS-BRAND -->
