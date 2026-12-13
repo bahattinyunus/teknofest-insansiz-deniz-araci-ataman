@@ -426,63 +426,21 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 <!-- ARAT-DYNAMICS-BRAND -->
 <div align="center">
 
-<table width="100%">
-<tr>
-<td align="center">
+<img src="./assets/ataman-identity.svg" width="100%" alt="ATAMAN — Otonom İnsansız Deniz Aracı" />
 
-<img src="https://img.shields.io/badge/ARAT_DYNAMICS-ENGINEERING-0B1F3A?style=for-the-badge" alt="Arat Dynamics Engineering" />
-
-<br/><br/>
-
-<h1>⚓ ATAMAN</h1>
-<h3>OTONOM İNSANSIZ DENİZ ARACI</h3>
+<br/>
 
 <p>
-  <strong>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strong><br/>
-  <strong>MAVİ VATAN · OTONOMİ · MİLLÎ TEKNOLOJİ</strong><br/>
-  <strong>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strong>
-</p>
-
-<p>
-  <i>
-    Denizlerin özgürlüğü için tasarlanan,<br/>
-    otonomi ve ileri mühendisliği buluşturan yerli teknoloji platformu.
-  </i>
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/ATAMAN-MAVİ%20VATAN-0B1F3A?style=for-the-badge" alt="ATAMAN Mavi Vatan" />
-  <img src="https://img.shields.io/badge/TEKNOFEST-İDA-C8102E?style=for-the-badge" alt="TEKNOFEST İDA" />
-  <img src="https://img.shields.io/badge/MİLLÎ%20TEKNOLOJİ-HAMLESİ-8B6F47?style=for-the-badge" alt="Millî Teknoloji Hamlesi" />
-</p>
-
-</td>
-</tr>
-<tr>
-<td align="center">
-
-<sub><strong>BUILDING WHAT COMES NEXT</strong></sub><br/>
-<sub>DESIGNED &amp; ENGINEERED FOR THE BLUE HOMELAND</sub>
-
-<br/><br/>
-
-<sub>
-  TASARIM &amp; MÜHENDİSLİK
+  <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/ARAT-DYNAMICS"><strong>ARAT DYNAMICS</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/bahattinyunus"><strong>BAHATTİN YUNUS ÇETİN</strong></a>
-</sub>
+  <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a>
+  <br/>
+  <sub>Building What Comes Next · Tasarım &amp; Mühendislik</sub>
+</p>
 
-<br/><br/>
-
-<a href="https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-ataman#readme">
-  <sub>↑ BAŞA DÖN · ATAMAN PROJECT IDENTITY</sub>
-</a>
-
-</td>
-</tr>
-</table>
+<p>
+  <sub><a href="https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-ataman#readme">↑ Başa Dön</a></sub>
+</p>
 
 </div>
 <!-- /ARAT-DYNAMICS-BRAND -->
