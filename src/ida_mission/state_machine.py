@@ -1,4 +1,4 @@
-"""Deterministic mission state machine and safety watchdog for SUNGUR-D USV."""
+"""Deterministic mission state machine and safety watchdog for KORFEZ USV."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import numpy as np
 
 
 class MissionState(Enum):
-    """High-level autonomy states for the SUNGUR-D Unmanned Surface Vehicle."""
+    """High-level autonomy states for the KORFEZ Unmanned Surface Vehicle."""
 
     STANDBY = "STANDBY"
     SEARCHING = "SEARCHING"
@@ -69,7 +69,7 @@ class Geofence:
 
 @dataclass(frozen=True)
 class SafetyLimits:
-    """Safety thresholds for the SUNGUR-D 4S LiPo USV.
+    """Safety thresholds for the KORFEZ 4S LiPo USV.
 
     Default battery thresholds follow 4S LiPo chemistry:
     - Nominal: 14.8 V (3.7 V/cell)
@@ -220,7 +220,7 @@ class SafetyWatchdog:
 
 
 class MissionStateMachine:
-    """Deterministic finite state machine governing SUNGUR-D mission execution."""
+    """Deterministic finite state machine governing KORFEZ mission execution."""
 
     ALLOWED_TRANSITIONS: dict[MissionState, frozenset[MissionState]] = {
         MissionState.STANDBY: frozenset(

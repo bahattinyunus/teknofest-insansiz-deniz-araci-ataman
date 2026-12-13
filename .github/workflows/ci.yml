@@ -1,4 +1,4 @@
-name: SUNGUR-D CI
+name: KORFEZ CI
 
 on:
   push:

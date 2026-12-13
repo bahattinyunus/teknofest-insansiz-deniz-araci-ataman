@@ -1,4 +1,4 @@
-"""SUNGUR-D Autonomous Surface Vehicle navigation and costmap package."""
+"""KORFEZ Autonomous Surface Vehicle navigation and costmap package."""
 
 from .astar import EnhancedAStarPlanner, PlanResult
 from .costmap import (

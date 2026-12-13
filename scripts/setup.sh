@@ -1,5 +1,5 @@
 #!/bin/bash
-# SUNGUR-D: USV Setup Script
+# KORFEZ: USV Setup Script
 
 echo "--- Initializing USV Environment ---"
 

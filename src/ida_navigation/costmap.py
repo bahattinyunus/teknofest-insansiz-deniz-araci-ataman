@@ -1,4 +1,4 @@
-"""2D layered costmap with precomputed obstacle inflation for SUNGUR-D ASV.
+"""2D layered costmap with precomputed obstacle inflation for KORFEZ ASV.
 
 Implements ROS2 Nav2-compatible costmap semantics in pure Python + NumPy:
 - Separate static and dynamic occupancy layers (uint8, 0..254)

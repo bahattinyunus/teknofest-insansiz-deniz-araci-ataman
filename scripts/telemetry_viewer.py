@@ -1,4 +1,4 @@
-"""SUNGUR-D USV telemetry analysis and high-DPI visualization CLI."""
+"""KORFEZ USV telemetry analysis and high-DPI visualization CLI."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def _extract_elapsed_seconds(df: pd.DataFrame) -> np.ndarray:
 
 
 def compute_telemetry_stats(df: pd.DataFrame) -> dict[str, float]:
-    """Compute summary statistics from a SUNGUR-D telemetry DataFrame."""
+    """Compute summary statistics from a KORFEZ telemetry DataFrame."""
     if df.empty:
         return {
             "samples": 0.0,
@@ -131,7 +131,7 @@ def visualize_telemetry(
     ax1.set_ylabel("Velocity (m/s)", color="#1f77b4")
     ax1.tick_params(axis="y", labelcolor="#1f77b4")
     ax1.grid(True, linestyle=":", alpha=0.6)
-    ax1.set_title("SUNGUR-D USV Telemetry Analysis")
+    ax1.set_title("KORFEZ USV Telemetry Analysis")
 
     ax1_2 = ax1.twinx()
     ax1_2.plot(
@@ -191,7 +191,7 @@ def visualize_telemetry(
 def build_arg_parser() -> argparse.ArgumentParser:
     """Create the CLI argument parser for the telemetry viewer."""
     parser = argparse.ArgumentParser(
-        description="Analyze and visualize SUNGUR-D USV telemetry CSV logs."
+        description="Analyze and visualize KORFEZ USV telemetry CSV logs."
     )
     parser.add_argument(
         "-i",

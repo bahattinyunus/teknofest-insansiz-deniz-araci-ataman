@@ -1,4 +1,4 @@
-"""Propulsion and control modules for the SUNGUR-D Autonomous USV."""
+"""Propulsion and control modules for the KORFEZ Autonomous USV."""
 
 from ida_control.pid import HeadingPIDController, PIDController, PIDGains, wrap_angle
 from ida_control.thruster_mixer import (

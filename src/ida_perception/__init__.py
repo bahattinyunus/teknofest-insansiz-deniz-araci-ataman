@@ -1,4 +1,4 @@
-"""Perception and sensor fusion package for the SUNGUR-D Autonomous USV."""
+"""Perception and sensor fusion package for the KORFEZ Autonomous USV."""
 
 from .buoy_detector import (
     BuoyColor,

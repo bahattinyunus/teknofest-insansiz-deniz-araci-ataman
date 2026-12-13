@@ -1,4 +1,4 @@
-"""Lightweight Dynamic Window Approach (DWA) local planner for SUNGUR-D ASV.
+"""Lightweight Dynamic Window Approach (DWA) local planner for KORFEZ ASV.
 
 Computes ``(linear_vel, angular_vel)`` commands on a rolling local costmap window
 to track a global path while reactively avoiding sudden dynamic obstacles.
@@ -37,7 +37,7 @@ class VelocityCommand(NamedTuple):
 
 @dataclass
 class LocalPlannerConfig:
-    """Configuration for ``LocalObstacleAvoidance`` (defaults tuned for SUNGUR-D)."""
+    """Configuration for ``LocalObstacleAvoidance`` (defaults tuned for KORFEZ)."""
 
     max_linear_vel: float = 1.5        # m/s (matches config/params.yaml)
     min_linear_vel: float = 0.0        # m/s

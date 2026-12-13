@@ -3,14 +3,14 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sungur-d-ida"
+name = "korfez-ida"
 version = "1.0.0"
-description = "SUNGUR-D Autonomous Unmanned Surface Vehicle (TEKNOFEST IDA) Autonomy Stack"
+description = "KORFEZ Autonomous Unmanned Surface Vehicle (TEKNOFEST IDA) Autonomy Stack"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "SUNGUR-D Autonomy Team" },
+    { name = "KORFEZ Autonomy Team" },
 ]
 keywords = ["usv", "autonomous-surface-vehicle", "teknofest", "robotics", "navigation"]
 dependencies = [

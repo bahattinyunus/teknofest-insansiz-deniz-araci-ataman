@@ -1,4 +1,4 @@
-"""End-to-end closed-loop integration tests for SUNGUR-D hybrid autonomy."""
+"""End-to-end closed-loop integration tests for KORFEZ hybrid autonomy."""
 
 from __future__ import annotations
 

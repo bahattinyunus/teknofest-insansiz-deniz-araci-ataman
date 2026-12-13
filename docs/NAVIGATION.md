@@ -7,7 +7,7 @@
 
 ## 🏗 Navigasyon Mimarisi Genel Bakış
 
-SUNGUR-D navigasyon yığını, yüksek güvenlikli küresel rota üretimi ile düşük gecikmeli yerel engel sakınmayı birbirinden ayıran **hiyerarşik (Global + Local)** bir mimari kullanır:
+KÖRFEZ navigasyon yığını, yüksek güvenlikli küresel rota üretimi ile düşük gecikmeli yerel engel sakınmayı birbirinden ayıran **hiyerarşik (Global + Local)** bir mimari kullanır:
 
 ```mermaid
 flowchart LR
@@ -60,14 +60,14 @@ $$f(n) = g(n) + h(n) + w(n)$$
 
 ## ⚡ Jetson Orin Nano Üzerinde Neden CPU Darboğazı Oluşturmaz?
 
-Gömülü sistemlerde A* + Costmap mimarisinin işlemciyi aşırı yükleyeceği endişesi, yanlış mimari varsayımlardan kaynaklanır. SUNGUR-D mimarisinde dört temel tasarım kararı sayesinde CPU kullanımı düşük ve öngörülebilir kalır:
+Gömülü sistemlerde A* + Costmap mimarisinin işlemciyi aşırı yükleyeceği endişesi, yanlış mimari varsayımlardan kaynaklanır. KÖRFEZ mimarisinde dört temel tasarım kararı sayesinde CPU kullanımı düşük ve öngörülebilir kalır:
 
 1. **GPU / CPU İş Yükü Ayrımı (Hardware Workload Split):**
    - Ağır derin öğrenme çıkarımı (**YOLOv10 + TensorRT FP16**) ve ZED 2i stereo derinlik işleme tamamen Jetson Orin Nano'nun **1024 çekirdekli Ampere GPU** biriminde yürütülür.
    - Navigasyon yığını (Costmap + Enhanced A* + Local Planner) saf sayısal dizi işlemleriyle **6 çekirdekli ARM Cortex-A78AE CPU** üzerinde çalışır; GPU kuyruğuyla kaynak yarışına girmez.
 2. **Önceden Hesaplanmış `O(1)` Şişirme Maliyetleri (Precomputed Inflation Lookup):**
    - Saf uygulamalarda her A* düğüm genişletmesinde tüm engellere mesafe hesaplamak $O(N \cdot M)$ maliyete yol açar.
-   - SUNGUR-D'de engel cezaları Inflation Layer içinde tek geçişte önceden hesaplandığı için A* iç döngüsündeki her maliyet sorgusu sabit zamanlı **`O(1)`** dizi erişimidir.
+   - KÖRFEZ'de engel cezaları Inflation Layer içinde tek geçişte önceden hesaplandığı için A* iç döngüsündeki her maliyet sorgusu sabit zamanlı **`O(1)`** dizi erişimidir.
 3. **Küresel ve Yerel Planlayıcı Frekans Ayrımı (Frequency Split):**
    - **Global Planner (Enhanced A*):** Sürekli 20–30 Hz'de koşmaz; yalnızca görev başlangıcında, yeni hedef atandığında veya mevcut rota üzerinde yeni bir engel belirdiğinde (**olay tetiklemeli / ~1–2 Hz**) çalışır.
    - **Local Planner:** Küresel rotayı takip etmek ve ani engellere tepki vermek için hafif geometrik hesaplamalarla **10–20 Hz** frekansında çalışır.

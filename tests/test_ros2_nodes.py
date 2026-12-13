@@ -21,9 +21,9 @@ from ida_navigation import RobotState, VelocityCommand
 from ida_perception import BuoyDetection
 from ida_ros2 import (
     ROS2_AVAILABLE,
-    SungurControlNode,
-    SungurNavigationNode,
-    SungurPerceptionNode,
+    KorfezControlNode,
+    KorfezNavigationNode,
+    KorfezPerceptionNode,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -34,14 +34,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # ----------------------------------------------------------------------
 
 
-class TestSungurPerceptionNode:
+class TestKorfezPerceptionNode:
     def test_instantiation_in_fallback_mode(self) -> None:
         assert isinstance(ROS2_AVAILABLE, bool)
-        node = SungurPerceptionNode(enable_ros=False)
-        assert node.get_name() == "sungur_perception_node"
+        node = KorfezPerceptionNode(enable_ros=False)
+        assert node.get_name() == "korfez_perception_node"
 
     def test_process_scan_sor_and_temporal_persistence(self) -> None:
-        node = SungurPerceptionNode(
+        node = KorfezPerceptionNode(
             sor_k_neighbors=4,
             sor_std_ratio=1.5,
             persistence_cell_size=0.5,
@@ -73,7 +73,7 @@ class TestSungurPerceptionNode:
         assert np.allclose(dists, 5.0, atol=0.1)
 
     def test_process_buoys_detects_valid_gate(self) -> None:
-        node = SungurPerceptionNode(
+        node = KorfezPerceptionNode(
             min_gate_width_m=2.0,
             max_gate_width_m=10.0,
             min_buoy_confidence=0.45,
@@ -95,7 +95,7 @@ class TestSungurPerceptionNode:
         assert node.process_buoys([]) is None
 
     def test_process_imu_updates_ekf(self) -> None:
-        node = SungurPerceptionNode(enable_ros=False)
+        node = KorfezPerceptionNode(enable_ros=False)
         state = node.process_imu(yaw=0.5, yaw_rate=0.1, dt=0.05)
         assert state.shape == (5,)
         assert -math.pi <= state[2] <= math.pi
@@ -107,9 +107,9 @@ class TestSungurPerceptionNode:
 # ----------------------------------------------------------------------
 
 
-class TestSungurNavigationNode:
+class TestKorfezNavigationNode:
     def test_update_obstacles_and_plan_global(self) -> None:
-        node = SungurNavigationNode(
+        node = KorfezNavigationNode(
             width_m=20.0,
             height_m=20.0,
             resolution=0.25,
@@ -134,7 +134,7 @@ class TestSungurNavigationNode:
             assert node.costmap.get_cost_world(wx, wy) < 253
 
     def test_compute_local_cmd_tracks_path_and_stops_at_goal(self) -> None:
-        node = SungurNavigationNode(
+        node = KorfezNavigationNode(
             width_m=20.0,
             height_m=20.0,
             resolution=0.25,
@@ -159,9 +159,9 @@ class TestSungurNavigationNode:
 # ----------------------------------------------------------------------
 
 
-class TestSungurControlNode:
+class TestKorfezControlNode:
     def test_compute_thruster_pwm_forward_and_turn(self) -> None:
-        node = SungurControlNode(
+        node = KorfezControlNode(
             mixer_config=MixerConfig(max_slew_rate_us_per_s=0.0),
             enable_ros=False,
         )
@@ -194,8 +194,8 @@ class TestSungurControlNode:
 
     def test_battery_voltage_sag_compensation(self) -> None:
         cfg = MixerConfig(max_slew_rate_us_per_s=0.0)
-        node_nominal = SungurControlNode(mixer_config=cfg, enable_ros=False)
-        node_sag = SungurControlNode(mixer_config=cfg, enable_ros=False)
+        node_nominal = KorfezControlNode(mixer_config=cfg, enable_ros=False)
+        node_sag = KorfezControlNode(mixer_config=cfg, enable_ros=False)
 
         l_nom, r_nom = node_nominal.compute_thruster_pwm(
             target_vel=0.5,
@@ -233,7 +233,7 @@ class TestRos2PackagingAndLaunch:
         assert root.attrib.get("format") == "3"
 
         name_el = root.find("name")
-        assert name_el is not None and name_el.text == "sungur_d_autonomy"
+        assert name_el is not None and name_el.text == "korfez_autonomy"
 
         build_type_el = root.find("./export/build_type")
         assert build_type_el is not None and build_type_el.text == "ament_python"
@@ -243,8 +243,8 @@ class TestRos2PackagingAndLaunch:
             assert required_dep in exec_deps
 
     def test_launch_file_syntax_and_structure(self) -> None:
-        launch_file = REPO_ROOT / "launch" / "sungur_d_bringup.launch.py"
-        assert launch_file.is_file(), "launch/sungur_d_bringup.launch.py must exist"
+        launch_file = REPO_ROOT / "launch" / "korfez_bringup.launch.py"
+        assert launch_file.is_file(), "launch/korfez_bringup.launch.py must exist"
 
         # Syntax compilation check
         py_compile.compile(str(launch_file), doraise=True)
@@ -260,8 +260,8 @@ class TestRos2PackagingAndLaunch:
             "params.yaml",
             "nav2_costmap.yaml",
             "use_sim_time",
-            "sungur_perception_node",
-            "sungur_navigation_node",
-            "sungur_control_node",
+            "korfez_perception_node",
+            "korfez_navigation_node",
+            "korfez_control_node",
         ):
             assert expected_token in source

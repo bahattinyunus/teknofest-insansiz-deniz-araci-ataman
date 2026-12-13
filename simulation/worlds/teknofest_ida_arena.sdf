@@ -86,11 +86,11 @@
     </model>
 
     <!-- =================================================================== -->
-    <!-- Start Station & SUNGUR-D USV Spawn                                  -->
+    <!-- Start Station & KORFEZ USV Spawn                                  -->
     <!-- =================================================================== -->
     <include>
-      <uri>model://sungur_d</uri>
-      <name>sungur_d</name>
+      <uri>model://korfez</uri>
+      <name>korfez</name>
       <pose>3.0 20.0 0.05 0 0 0</pose>
     </include>
 

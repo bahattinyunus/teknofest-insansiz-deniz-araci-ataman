@@ -1,13 +1,13 @@
 # 🏛 Sistem Mimarisi (System Architecture)
 
 > [!NOTE]
-> **Kapsam:** Bu doküman, SUNGUR-D İnsansız Deniz Aracı'nın uçtan uca ROS2 Humble düğüm/topic mimarisini, TF2 koordinat ağacını, donanım ve güç izolasyonu topolojisini, yazılım paket yapısını ve NVIDIA Jetson Orin Nano saha kurulum / uçuş öncesi (*pre-flight*) kontrol listesini tanımlar.
+> **Kapsam:** Bu doküman, KÖRFEZ İnsansız Deniz Aracı'nın uçtan uca ROS2 Humble düğüm/topic mimarisini, TF2 koordinat ağacını, donanım ve güç izolasyonu topolojisini, yazılım paket yapısını ve NVIDIA Jetson Orin Nano saha kurulum / uçuş öncesi (*pre-flight*) kontrol listesini tanımlar.
 
 ---
 
 ## 🌐 Uçtan Uca ROS2 Humble Topolojisi ve Topic Akışı
 
-SUNGUR-D yazılım yığını, **ROS2 Humble Hawksbill** üzerinde Fast-DDS ara katmanıyla modüler düğümler (*nodes*) halinde çalışır. Algılama, navigasyon, hibrit görev yönetimi ve kontrol katmanları saf Python çekirdek kütüphaneleri (`src/ida_*`) üzerine kurulu ROS2 köprü düğümleri (`src/ida_ros2/`) aracılığıyla haberleşir.
+KÖRFEZ yazılım yığını, **ROS2 Humble Hawksbill** üzerinde Fast-DDS ara katmanıyla modüler düğümler (*nodes*) halinde çalışır. Algılama, navigasyon, hibrit görev yönetimi ve kontrol katmanları saf Python çekirdek kütüphaneleri (`src/ida_*`) üzerine kurulu ROS2 köprü düğümleri (`src/ida_ros2/`) aracılığıyla haberleşir.
 
 ```mermaid
 flowchart LR
@@ -87,7 +87,7 @@ flowchart TD
 
 ## ⚡ Donanım ve Güç İzolasyonu Mimarisi
 
-Deniz araçlarında yüksek akım çeken su altı iticilerinin ani kalkış akımları aviyonik sistemlerde gerilim düşümüne (*brown-out*) ve IMU/pusula manyetik parazitine yol açabilir. SUNGUR-D bu riski fiziksel **güç hattı ayrımı** ve **acil kesici (Kill Switch)** ile önler:
+Deniz araçlarında yüksek akım çeken su altı iticilerinin ani kalkış akımları aviyonik sistemlerde gerilim düşümüne (*brown-out*) ve IMU/pusula manyetik parazitine yol açabilir. KÖRFEZ bu riski fiziksel **güç hattı ayrımı** ve **acil kesici (Kill Switch)** ile önler:
 
 ```mermaid
 flowchart TB
@@ -150,7 +150,7 @@ flowchart TB
 | `src/ida_mission/` | `state_machine.py` (deterministik görev durum makinesi & Safety Watchdog), `mission_profiles.py` (TEKNOFEST görev profilleri ve waypoint takibi), `hybrid_autonomy.py` (Parkur 1/2/3 hibrit otonomi yürütücüsü). |
 | `src/ida_ros2/` | Çekirdek algoritmaları ROS2 Humble düğümlerine bağlayan yaşam döngüsü/topic köprü paketi (`package.xml`, ROS2 node sarmalayıcıları ve mesaj dönüşümleri). |
 | `src/ida_description/` | Katamaran gövde geometrisi, sensör montaj ofsetleri ve URDF/Xacro tanımları. |
-| `launch/` | ROS2 Humble sistem başlatma (*bringup*) ve simülasyon launch dosyaları (`sungur_bringup.launch.py` vb.). |
+| `launch/` | ROS2 Humble sistem başlatma (*bringup*) ve simülasyon launch dosyaları (`korfez_bringup.launch.py` vb.). |
 | `simulation/` | Gazebo Garden / Ignition dünyaları, TEKNOFEST parkur modelleri (şamandıralar, engeller, yanaşma iskelesi) ve simülasyon köprü yapılandırmaları. |
 | `config/` | `params.yaml` (tüm alt sistem parametreleri) ve `nav2_costmap.yaml` (ROS2 Nav2 uyumlu costmap şeması). |
 | `scripts/` | `run_full_mission_sim.py` (uçtan uca 3 parkur simülasyonu), `benchmark_navigation.py` (A* + Costmap gecikme kıyaslaması), `telemetry_viewer.py` (CSV telemetri analizi), `setup.sh`. |

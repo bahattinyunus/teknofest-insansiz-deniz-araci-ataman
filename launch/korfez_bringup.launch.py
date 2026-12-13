@@ -1,11 +1,11 @@
-"""ROS2 Humble bringup launch file for the SUNGUR-D Autonomous USV stack.
+"""ROS2 Humble bringup launch file for the KORFEZ Autonomous USV stack.
 
 Loads central autonomy parameters (``config/params.yaml``) and Nav2 costmap
 configuration (``config/nav2_costmap.yaml``), and starts the perception,
 navigation, and propulsion control nodes.
 
 Usage:
-    ros2 launch sungur_d_autonomy sungur_d_bringup.launch.py use_sim_time:=false
+    ros2 launch korfez_autonomy korfez_bringup.launch.py use_sim_time:=false
 """
 
 from __future__ import annotations
@@ -23,13 +23,13 @@ def _default_config_dir() -> Path:
     try:
         from ament_index_python.packages import get_package_share_directory
 
-        return Path(get_package_share_directory("sungur_d_autonomy")) / "config"
+        return Path(get_package_share_directory("korfez_autonomy")) / "config"
     except Exception:
         return Path(__file__).resolve().parent.parent / "config"
 
 
 def generate_launch_description() -> LaunchDescription:
-    """Construct the ROS2 LaunchDescription for SUNGUR-D autonomy bringup."""
+    """Construct the ROS2 LaunchDescription for KORFEZ autonomy bringup."""
     config_dir = _default_config_dir()
     default_params_file = str(config_dir / "params.yaml")
     default_costmap_file = str(config_dir / "nav2_costmap.yaml")
@@ -46,18 +46,18 @@ def generate_launch_description() -> LaunchDescription:
     declare_params_file = DeclareLaunchArgument(
         "params_file",
         default_value=default_params_file,
-        description="Path to SUNGUR-D central system parameters YAML file.",
+        description="Path to KORFEZ central system parameters YAML file.",
     )
     declare_costmap_file = DeclareLaunchArgument(
         "nav2_costmap_file",
         default_value=default_costmap_file,
-        description="Path to SUNGUR-D ROS2 Nav2 costmap configuration YAML file.",
+        description="Path to KORFEZ ROS2 Nav2 costmap configuration YAML file.",
     )
 
     perception_node = Node(
-        package="sungur_d_autonomy",
+        package="korfez_autonomy",
         executable="perception_node",
-        name="sungur_perception_node",
+        name="korfez_perception_node",
         output="screen",
         emulate_tty=True,
         parameters=[
@@ -67,9 +67,9 @@ def generate_launch_description() -> LaunchDescription:
     )
 
     navigation_node = Node(
-        package="sungur_d_autonomy",
+        package="korfez_autonomy",
         executable="navigation_node",
-        name="sungur_navigation_node",
+        name="korfez_navigation_node",
         output="screen",
         emulate_tty=True,
         parameters=[
@@ -80,9 +80,9 @@ def generate_launch_description() -> LaunchDescription:
     )
 
     control_node = Node(
-        package="sungur_d_autonomy",
+        package="korfez_autonomy",
         executable="control_node",
-        name="sungur_control_node",
+        name="korfez_control_node",
         output="screen",
         emulate_tty=True,
         parameters=[

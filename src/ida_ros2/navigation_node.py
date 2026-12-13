@@ -1,4 +1,4 @@
-"""ROS2 Humble navigation & path-planning node for SUNGUR-D USV.
+"""ROS2 Humble navigation & path-planning node for KORFEZ USV.
 
 Wraps the pure-Python navigation algorithms from ``ida_navigation``:
 - ``Costmap2D`` (layered static/dynamic costmap with precomputed inflation)
@@ -7,11 +7,11 @@ Wraps the pure-Python navigation algorithms from ``ida_navigation``:
 
 ROS2 Interfaces (when ``ROS2_AVAILABLE`` is True):
 - Subscriptions:
-    - ``/sungur/filtered_obstacles`` (``sensor_msgs/msg/PointCloud2``)
-    - ``/sungur/odometry`` (``nav_msgs/msg/Odometry``)
+    - ``/korfez/filtered_obstacles`` (``sensor_msgs/msg/PointCloud2``)
+    - ``/korfez/odometry`` (``nav_msgs/msg/Odometry``)
     - ``/goal_pose`` (``geometry_msgs/msg/PoseStamped``)
 - Publishers:
-    - ``/sungur/global_path`` (``nav_msgs/msg/Path``)
+    - ``/korfez/global_path`` (``nav_msgs/msg/Path``)
     - ``/cmd_vel`` (``geometry_msgs/msg/Twist``)
 """
 
@@ -94,12 +94,12 @@ def _pointcloud2_to_xy(msg: PointCloud2) -> np.ndarray:  # pragma: no cover
     return np.asarray(pts, dtype=np.float64)
 
 
-class SungurNavigationNode(_RosNode):
+class KorfezNavigationNode(_RosNode):
     """ROS2 navigation node with decoupled pure-Python planning adapters."""
 
     def __init__(
         self,
-        node_name: str = "sungur_navigation_node",
+        node_name: str = "korfez_navigation_node",
         *,
         width_m: float = 40.0,
         height_m: float = 40.0,
@@ -157,16 +157,16 @@ class SungurNavigationNode(_RosNode):
     def _init_ros_interfaces(self) -> None:  # pragma: no cover - requires ROS2 runtime
         """Create ROS2 subscriptions, publishers, and local-control timer."""
         self.obstacles_sub = self.create_subscription(
-            PointCloud2, "/sungur/filtered_obstacles", self._obstacles_callback, 10
+            PointCloud2, "/korfez/filtered_obstacles", self._obstacles_callback, 10
         )
         self.odom_sub = self.create_subscription(
-            Odometry, "/sungur/odometry", self._odom_callback, 20
+            Odometry, "/korfez/odometry", self._odom_callback, 20
         )
         self.goal_sub = self.create_subscription(
             PoseStamped, "/goal_pose", self._goal_callback, 10
         )
 
-        self.path_pub = self.create_publisher(Path, "/sungur/global_path", 10)
+        self.path_pub = self.create_publisher(Path, "/korfez/global_path", 10)
         self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel", 10)
 
         period = 1.0 / max(self.control_frequency_hz, 1e-3)
@@ -320,13 +320,13 @@ class SungurNavigationNode(_RosNode):
 
 
 def main(args: list[str] | None = None) -> None:  # pragma: no cover
-    """ROS2 entry point for ``SungurNavigationNode``."""
+    """ROS2 entry point for ``KorfezNavigationNode``."""
     if not ROS2_AVAILABLE:
         raise RuntimeError(
             "ROS2 (rclpy) is not installed in this Python environment."
         )
     rclpy.init(args=args)
-    node = SungurNavigationNode()
+    node = KorfezNavigationNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

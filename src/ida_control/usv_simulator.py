@@ -1,4 +1,4 @@
-"""3-DOF catamaran USV dynamics simulator for SUNGUR-D."""
+"""3-DOF catamaran USV dynamics simulator for KORFEZ."""
 
 from __future__ import annotations
 

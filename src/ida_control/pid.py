@@ -1,4 +1,4 @@
-"""PID and angular heading controllers for the SUNGUR-D USV."""
+"""PID and angular heading controllers for the KORFEZ USV."""
 
 from __future__ import annotations
 

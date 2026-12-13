@@ -1,4 +1,4 @@
-"""SUNGUR-D mission autonomy package: state machine, safety watchdog, and TEKNOFEST profiles."""
+"""KORFEZ mission autonomy package: state machine, safety watchdog, and TEKNOFEST profiles."""
 
 from .hybrid_autonomy import (
     AutonomyMode,

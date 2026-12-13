@@ -1,4 +1,4 @@
-"""ROS2 Humble propulsion & thruster control node for SUNGUR-D USV.
+"""ROS2 Humble propulsion & thruster control node for KORFEZ USV.
 
 Wraps the pure-Python control algorithms from ``ida_control``:
 - ``PIDController`` (longitudinal surge velocity PID)
@@ -9,7 +9,7 @@ Wraps the pure-Python control algorithms from ``ida_control``:
 ROS2 Interfaces (when ``ROS2_AVAILABLE`` is True):
 - Subscriptions:
     - ``/cmd_vel`` (``geometry_msgs/msg/Twist``)
-    - ``/sungur/odometry`` (``nav_msgs/msg/Odometry``)
+    - ``/korfez/odometry`` (``nav_msgs/msg/Odometry``)
     - ``/battery_state`` (``sensor_msgs/msg/BatteryState``)
 - Publishers:
     - ``/thrusters/pwm`` (``std_msgs/msg/Float32MultiArray``, ``[left_pwm, right_pwm]``)
@@ -63,12 +63,12 @@ def _quat_to_yaw(x: float, y: float, z: float, w: float) -> float:
     return float(math.atan2(siny_cosp, cosy_cosp))
 
 
-class SungurControlNode(_RosNode):
+class KorfezControlNode(_RosNode):
     """ROS2 propulsion control node with decoupled pure-Python PWM computation."""
 
     def __init__(
         self,
-        node_name: str = "sungur_control_node",
+        node_name: str = "korfez_control_node",
         *,
         thrust_gains: PIDGains | None = None,
         yaw_gains: PIDGains | None = None,
@@ -128,7 +128,7 @@ class SungurControlNode(_RosNode):
             Twist, "/cmd_vel", self._cmd_vel_callback, 10
         )
         self.odom_sub = self.create_subscription(
-            Odometry, "/sungur/odometry", self._odom_callback, 20
+            Odometry, "/korfez/odometry", self._odom_callback, 20
         )
         self.battery_sub = self.create_subscription(
             BatteryState, "/battery_state", self._battery_callback, 10
@@ -223,13 +223,13 @@ class SungurControlNode(_RosNode):
 
 
 def main(args: list[str] | None = None) -> None:  # pragma: no cover
-    """ROS2 entry point for ``SungurControlNode``."""
+    """ROS2 entry point for ``KorfezControlNode``."""
     if not ROS2_AVAILABLE:
         raise RuntimeError(
             "ROS2 (rclpy) is not installed in this Python environment."
         )
     rclpy.init(args=args)
-    node = SungurControlNode()
+    node = KorfezControlNode()
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

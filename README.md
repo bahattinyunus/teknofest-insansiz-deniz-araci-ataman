@@ -10,7 +10,7 @@
 
 <div align="center">
 
-# 🌊 SUNGUR-D: OTONOM İNSANSIZ DENİZ ARACI
+# 🌊 KÖRFEZ: OTONOM İNSANSIZ DENİZ ARACI
 ### 🚀 TEKNOFEST İnsansız Deniz Aracı (İDA) Komuta Merkezi
 
 [![ROS2 Humble](https://img.shields.io/badge/ROS2-Humble-blue?style=for-the-badge&logo=ros)](https://docs.ros.org/en/humble/index.html)
@@ -218,9 +218,9 @@ Parkur 1 (GN1 Şamandıra Kanalı), Parkur 2 (Engel Parkuru) ve Parkur 3 (Hassas
 # Başsız (headless / CI uyumlu) uçtan uca tam görev simülasyonu
 python scripts/run_full_mission_sim.py --no-show
 
-# ROS2 Humble üzerinde SUNGUR-D düğümlerini başlatma (launch/ ve src/ida_ros2/)
+# ROS2 Humble üzerinde KÖRFEZ düğümlerini başlatma (launch/ ve src/ida_ros2/)
 source install/setup.bash
-ros2 launch launch/sungur_bringup.launch.py
+ros2 launch launch/korfez_bringup.launch.py
 ```
 
 > Detaylı ROS2 topic/TF2 topolojisi, donanım/güç izolasyonu ve Jetson Orin Nano saha kurulumu için [Sistem Mimarisi](docs/ARCHITECTURE.md) dokümanını inceleyin.
@@ -229,7 +229,7 @@ ros2 launch launch/sungur_bringup.launch.py
 
 ## 🏛 Mühendislik Felsefesi (Engineering Philosophy)
 
-Bu proje, sadece bir yarışma gereksinimi değil, otonom sistemlerin deniz ekosistemlerindeki varlığına dair teknik bir önermedir. "SUNGUR-D"nin arkasındaki üç temel sütun şunlardır:
+Bu proje, sadece bir yarışma gereksinimi değil, otonom sistemlerin deniz ekosistemlerindeki varlığına dair teknik bir önermedir. "KÖRFEZ"in arkasındaki üç temel sütun şunlardır:
 
 ### 1️⃣ Stratejik Mükemmeliyet (Strategic Excellence)
 Teknofest ekosisteminde başarı, sadece kodun çalışmasıyla değil, sistemin profesyonel bir disiplinle sunulmasıyla gelir. Bu depo; modüler mimari, derinlemesine dokümantasyon ve standartlara uygun (ROS2/Python) yapısıyla, mühendislik ciddiyetini en üst perdeden temsil eder. **"Girilmemiş her dizin, yazılmamış her satır dokümantasyon; potansiyel bir risk faktörüdür."**
