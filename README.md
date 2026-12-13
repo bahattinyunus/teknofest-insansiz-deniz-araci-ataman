@@ -423,31 +423,35 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 
 ---
 
-<div align="center">
-  <p><i>Millî Teknoloji Hamlesi yolunda, Mavi Vatan'ın öncü otonom deniz aracı: <strong>ATAMAN</strong></i> 🇹🇷</p>
-</div>
-
----
-
 <!-- ARAT-DYNAMICS-BRAND -->
 <div align="center">
 
-<a href="https://github.com/ARAT-DYNAMICS">
-  <img src="https://img.shields.io/badge/ARAT_DYNAMICS-ENGINEERING%20%26%20OPEN%20SOURCE-0B1F3A?style=for-the-badge" alt="Arat Dynamics" />
-</a>
+<h3>⚓ ATAMAN — Otonom İnsansız Deniz Aracı</h3>
 
-<br/><br/>
+<p>
+  <i>Millî Teknoloji Hamlesi yolunda, Mavi Vatan'ın öncü otonom deniz aracı.</i> 🇹🇷
+</p>
 
-<img src="https://img.shields.io/badge/PROJECT%20FOCUS-TEKNOFEST-163A5F?style=for-the-badge" alt="Project focus: TEKNOFEST" />
-<img src="https://img.shields.io/badge/OPEN%20SOURCE-ARAT%20DYNAMICS-8B6F47?style=for-the-badge" alt="Open source by Arat Dynamics" />
+<p>
+  <a href="https://github.com/ARAT-DYNAMICS">
+    <img src="https://img.shields.io/badge/ARAT_DYNAMICS-ENGINEERING-0B1F3A?style=for-the-badge" alt="Arat Dynamics Engineering" />
+  </a>
+  <a href="https://www.teknofest.org/">
+    <img src="https://img.shields.io/badge/TEKNOFEST-İDA-C8102E?style=for-the-badge" alt="TEKNOFEST İDA" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/OPEN_SOURCE-MIT-1E293B?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
 
-<br/><br/>
+<p>
+  <strong>Building What Comes Next</strong><br/>
+  <sub>Tasarım &amp; Mühendislik: <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a> &nbsp;·&nbsp; <a href="https://github.com/bahattinyunus"><strong>Bahattin Yunus ÇETİN</strong></a></sub>
+</p>
 
-<sub><strong>BUILDING WHAT COMES NEXT</strong></sub><br/>
-<sub>Designed &amp; engineered by</sub><br/>
-<a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a>
-&nbsp;&middot;&nbsp;
-<strong>Bahattin Yunus ÇETİN</strong>
+<p>
+  <sub><a href="#-ataman">↑ Başa Dön</a></sub>
+</p>
 
 </div>
 <!-- /ARAT-DYNAMICS-BRAND -->
