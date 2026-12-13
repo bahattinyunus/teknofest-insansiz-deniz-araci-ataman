@@ -1,5 +1,5 @@
 <!-- TEKNOFEST-REPOSITORY-NAME:START -->
-> **Canonical repository:** `teknofest-insansiz-deniz-araci-korfez`
+> **Canonical repository:** `teknofest-insansiz-deniz-araci-ataman`
 <!-- TEKNOFEST-REPOSITORY-NAME:END -->
 
 <div align="center">
@@ -296,7 +296,7 @@ $$u[k] = K_p e[k] + I[k] + K_d \frac{e[k] - e[k-1]}{\Delta t}$$
 ## 📁 Dizin Yapısı
 
 ```text
-teknofest-insansiz-deniz-araci-korfez/
+teknofest-insansiz-deniz-araci-ataman/
 ├── assets/                          # ATAMAN proje görselleri ve medya varlıkları
 │   ├── ataman_hero.jpg            # Ana platform görseli (16:9)
 │   └── ataman_tactical.jpg        # 3 parkurlu taktik harekat şeması (16:9)
@@ -334,8 +334,8 @@ teknofest-insansiz-deniz-araci-korfez/
 ### 1. Depoyu Klonlama ve Ortam Hazırlığı (Ubuntu 22.04 / ROS 2 Humble)
 
 ```bash
-git clone https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-korfez.git
-cd teknofest-insansiz-deniz-araci-korfez
+git clone https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-ataman.git
+cd teknofest-insansiz-deniz-araci-ataman
 
 # ROS 2 Humble temel ortam kurulumu (Ubuntu 22.04)
 chmod +x scripts/setup.sh
