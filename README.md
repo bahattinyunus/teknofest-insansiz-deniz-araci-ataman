@@ -259,20 +259,6 @@ Detaylı analiz için [Navigasyon Dokümanı](docs/NAVIGATION.md) sayfasını zi
 
 ---
 
-## 👨‍💻 Proje Sorumlusu / Project Lead
-
-<div align="left">
-
-**Bahattin Yunus Çetin**  
-*IT Architect | Öğrenci (Trabzon Of)*
-
-Bu proje, Bahattin Yunus Çetin tarafından geliştirilmekte ve yönetilmektedir.
-
-[![GitHub](https://img.shields.io/badge/GitHub-bahattinyunus-black?style=for-the-badge&logo=github)](https://github.com/bahattinyunus)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Bahattin%20Yunus%20Çetin-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/bahattinyunus/)
-
-</div>
-
 ## 🤝 Katkı (Contribution)
 Pull request göndererek veya issue açarak projeye destek olabilirsiniz!
 
