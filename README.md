@@ -431,7 +431,7 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 <p>
   <i>
     Mavi Vatan’ın geleceği için tasarlanan,
-    otonomi ve ileri mühendisliği buluşturan yerli teknoloji projes.
+    otonomi ve ileri mühendisliği buluşturan yerli teknoloji projesi.
   </i>
 </p>
 
