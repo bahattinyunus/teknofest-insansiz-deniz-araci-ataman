@@ -10,334 +10,377 @@
 
 <br/><br/>
 
-<img src="docs/assets/korfez_hero_banner.svg" alt="KÖRFEZ Otonom İnsansız Deniz Aracı Hero Banner" width="100%" />
+# 🦅 SUNGUR-D
+### *Denizlerin Keskin Görüşlü Otonom Muhafızı — TEKNOFEST İnsansız Deniz Aracı (İDA)*
+
+<br/>
+
+[![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-0A66C2?style=for-the-badge&logo=ros&logoColor=white)](https://docs.ros.org/en/humble/index.html)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![NVIDIA Jetson Orin Nano](https://img.shields.io/badge/Compute-NVIDIA_Jetson_Orin_Nano-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/)
+[![Pixhawk 6C](https://img.shields.io/badge/Autopilot-Pixhawk_6C-1F2937?style=for-the-badge&logo=px4&logoColor=white)](https://px4.io/)
+[![TEKNOFEST İDA](https://img.shields.io/badge/TEKNOFEST-İDA_2026%2F2027-C8102E?style=for-the-badge)](https://www.teknofest.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
+
+<br/>
+
+<img src="assets/sungur_d_hero.jpg" alt="SUNGUR-D Otonom Katamaran İnsansız Deniz Aracı" width="100%" />
 
 <br/><br/>
 
-[![ROS2 Humble](https://img.shields.io/badge/ROS2-Humble-0A66C2?style=for-the-badge&logo=ros&logoColor=white)](https://docs.ros.org/en/humble/index.html)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![NVIDIA Jetson Orin Nano](https://img.shields.io/badge/Compute-Jetson_Orin_Nano-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/)
-[![Gazebo Garden](https://img.shields.io/badge/Sim-Gazebo_Garden_SDF_1.9-FF6F00?style=for-the-badge)](simulation/README.md)
-[![Tests 93 Passing](https://img.shields.io/badge/Tests-93%20Passing-00C853?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-B91C1C?style=for-the-badge)](LICENSE)
-
 <p>
-  <strong>KÖRFEZ</strong>, TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması için uçtan uca tasarlanmış;<br/>
-  <strong>Hibrit 3-Parkur Otonomi</strong>, <strong>Sıcak Katmanlı Costmap2D</strong>, <strong>Geliştirilmiş A* + DWA</strong>,<br/>
-  <strong>5-Durumlu Marine EKF</strong> ve <strong>ROS2 Humble + Gazebo Garden</strong> entegrasyonuna sahip otonom deniz aracı yazılım yığınıdır.
+  <strong>SUNGUR-D</strong>, TEKNOFEST İnsansız Deniz Aracı (İDA) yarışması için millî mühendislik disipliniyle geliştirilen;<br/>
+  <strong>Deniz Durumu-2</strong> koşullarında tam otonom görev icra edebilen, <strong>%100 araç üstü sensör füzyonu</strong>,<br/>
+  <strong>dinamik engel sakınma</strong> ve <strong>sıfır yanlış temas korumalı kamikaze angajman</strong> kabiliyetli katamaran İDA platformudur.
 </p>
 
 <p>
-  <a href="#-hibrit-3-parkur-görev-mimarisi">Hibrit Otonomi</a> •
-  <a href="#-uçtan-uca-simülasyon-raporu">Simülasyon Raporu</a> •
-  <a href="#-costmap--geliştirilmiş-a-performans-analizi">Benchmark</a> •
-  <a href="#-donanım-mimarisi--cad-blueprint">Donanım</a> •
-  <a href="#-yazılım-yığını--modül-envanteri">Modüller</a> •
-  <a href="#-hızlı-başlangıç-testler--ros2-bringup">Kurulum &amp; Çalıştırma</a>
+  <a href="#-vizyon-ve-mühendislik-manifestosu">Vizyon</a> •
+  <a href="#-teknofest-ida-görev-profilleri--puanlama-stratejisi-315-puan">Görev Profilleri (315 Puan)</a> •
+  <a href="#-sistem-mimarisi--bilişsel-topoloji">Sistem Mimarisi</a> •
+  <a href="#-donanım--sensör-envanteri-bom">Donanım (BOM)</a> •
+  <a href="#-algılama-navigasyon--kontrol-matematiği">Algoritmalar</a> •
+  <a href="#-şartname-uyumluluk--emniyet-matrisi">Emniyet &amp; RF</a> •
+  <a href="#-zorunlu-3-dosya-veri-kayıt-mimarisi">Veri Kaydı</a> •
+  <a href="#-hızlı-kurulum-ve-telemetri-analizi">Kurulum</a>
 </p>
 
 </div>
 
 ---
 
-## 🎯 Öne Çıkan Mühendislik Kabiliyetleri
+### 🛰️ Komuta & Platform Durum Kartı *(Hedef Mimari — TEKNOFEST 2026 V1.2 / 2027)*
 
-| Kabiliyet | Teknik Yaklaşım | Doğrulanmış Sonuç |
-| :--- | :--- | :--- |
-| **Hibrit 3-Parkur Otonomi** | Parkur 1'de düşük gecikmeli **Geometri + PID** (arka planda sıcak Costmap), Parkur 2'de **Costmap2D + Geliştirilmiş A* + DWA**, Parkur 3'te **Hassas Yanaşma** | **3/3 kapı geçişi**, **0 çarpışma**, **0.55 m** final yanaşma hatası |
-| **Deniz Ortamı Gürültü Bastırma** | RPLidar A3 için **Statistical Outlier Removal (SOR)** + **Zamansal Kalıcılık (Temporal Persistence)** + Costmap dinamik katman sönümleme (`decay`) | Dalga serpintisi ve hayalet yansımaların filtrelenmesi |
-| **O(1) Maliyetli Geliştirilmiş A*** | Engel yakınlık cezası (`InflationLayer`) önceden hücre maliyetlerine işlenir; A* genişletmesinde sıfırdan mesafe hesaplanmaz | Saf Python/NumPy'da bile **DWA ~1.1 ms**, **Update+Infl ~13–19 ms** |
-| **5-Durumlu Marine EKF** | `[x, y, ψ, v, ω]` durum vektörü, Joseph-form kovaryans güncellemesi ve Mahalanobis/Öklid LiDAR–Kamera füzyonu | Açı sarma (`[-π, π]`) korumalı sayısal kararlı durum kestirimi |
-| **Diferansiyel T200 Kontrol** | Anti-windup & açılı PID + yaw öncelikli desatürasyon, deadband, slew-rate sınırlama ve 4S LiPo voltaj kompanzasyonu | **16.0V** nominal, **14.4V** RTH uyarısı, **13.6V** failsafe duruş |
-| **Çift Çalışma Modu (ROS2 + Saf Python)** | `src/ida_ros2/` düğümleri ROS2 Humble'da native çalışır; ROS2 olmayan ortamlarda saf Python adaptörleriyle CI/test çalıştırılır | **93 / 93 birim & entegrasyon testi** + GitHub Actions CI |
+```text
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│  PLATFORM        : SUNGUR-D (Elektrikli Çift Gövdeli Otonom Katamaran İDA)             │
+│  ŞARTNAME HEDEFİ : TEKNOFEST İDA 2026 (V1.2) / 2027 — Tam 3 Parkur + Opsiyonel İHA     │
+│  GELİŞTİRME FAZI : AKTİF GELİŞTİRME — Mimari, Dokümantasyon & ROS 2 Yazılım Yığını     │
+│  HESAP MİMARİSİ  : NVIDIA Jetson Orin Nano (%100 Onboard) + Pixhawk 6C (GNSS/IMU EKF)  │
+│  ALGILAMA YIĞINI : ZED 2i Stereo (IP66) + RPLidar A3 (Su Geçirmez Kubbe) + YOLOv10s    │
+│  İTKİ & GÜÇ      : 2× BlueRobotics T200 (Fırçasız, Parmak Korumalı Nozul) · 4S LiPo    │
+│  RF & EMNİYET    : Wi-Fi/4G Kapalı · Görüntü Aktarımı Yok · Fiziksel + RF Güç Kesici   │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## 🔀 Hibrit 3-Parkur Görev Mimarisi
+## 🦅 Vizyon ve Mühendislik Manifestosu
 
-> Detaylı tasarım ve durum geçiş analizi: **[docs/HYBRID_AUTONOMY.md](docs/HYBRID_AUTONOMY.md)**
+> *"Mavi Vatan'ın dinamik ve öngörülemez sularında; yalnızca komut alan değil, gören, idrak eden ve deterministik emniyet sınırları içinde karar veren bir otonomi."*
 
-KÖRFEZ, her parkurda tek tip ağır bir planlayıcı zorlamak yerine **görev profiline en uygun kontrol stratejisini** deterministik bir durum makinesi (`HybridAutonomyController`) üzerinden seçer:
+**SUNGUR-D**, adını keskin görüşü ve hedef odaklı süzülüşüyle bilinen sungur doğanından alır. Deniz ortamı; dalga salınımı, güneş parıltısı (*sun glint*), yağmur, tuzlu su serpintisi ve sürekli değişen akıntı vektörleriyle kara ve hava robotiğinden kökten ayrılır. Bu gerçeklikten hareketle **SUNGUR-D** mimarisi üç temel mühendislik sütunu üzerine inşa edilmiştir:
 
-1. **Parkur 1 — GN1 Şamandıra Kanalı (`GEOMETRIC_GATE`)**
-   - Kırmızı (iskele) ve yeşil (sancak) şamandıralardan kapı merkezi ve geçiş açısı `GateDetector` ile hesaplanır; EMA yumuşatma ile dalga kaynaklı hedef zıplamaları bastırılır.
-   - `HeadingPIDController` + `PIDController` ile deterministik ve sıfır gecikmeli kanal hizalaması yapılırken, ön sektörde yakın engel algılanırsa refleks güvenlik freni devreye girer.
-   - **Sıfır Soğuk Başlangıç (Warm Costmap):** Parkur 1 boyunca motor komutlarını doğrudan geometri+PID üretse de `Costmap2D` arka planda sürekli beslenir; Parkur 2'ye geçildiği anda harita **hazır** olur.
-2. **Parkur 2 — Engel Parkuru (`COSTMAP_ASTAR`)**
-   - Arka planda ısınmış `Costmap2D` üzerine `EnhancedAStarPlanner` (global rota) ve `LocalObstacleAvoidance` (DWA yerel kaçınma) devralınır.
-   - Dinamik engellerde milisaniye mertebesinde yerel manevra üretilir; rota kapandığında global A* yeniden planlama yapar.
-3. **Parkur 3 — Hassas Liman Yanaşması (`PRECISION_DOCKING`)**
-   - İki aşamalı yaklaşma koridoru, açı hizalama kontrolü ve ölü-bölge (deadband) kompanzasyonlu mikro itki ile minimum çarpma şiddetiyle duruş.
+1. **%100 Araç Üstü (Onboard) Hesaplama Egemenliği:** Görüntü işleme, sensör füzyonu, yerel haritalama ve otonomi karar mekanizmasının tamamı araç üzerindeki **NVIDIA Jetson Orin Nano** ve **Pixhawk 6C** üzerinde koşar. Yer Kontrol İstasyonuna (YKİ) hiçbir şekilde görüntü aktarımı yapılmaz; yasaklı frekanslara ihtiyaç duyulmaz.
+2. **Sıfır Müdahale & Deterministik Emniyet:** Parkur-1, Parkur-2 ve Parkur-3 arasındaki tüm geçişler kullanıcı müdahalesi olmadan otomatik olarak yönetilir. Fiziksel kırmızı acil durdurma butonu, uzaktan güç kesici RF kontaktör, batarya voltaj izleme ve watchdog korumaları sistemin çekirdeğine gömülüdür.
+3. **Veri Temelli Mühendislik & Tekrarlanabilirlik:** *"Ölçemediğiniz hiçbir şeyi kontrol edemezsiniz."* Görev boyunca işlenmiş sensör verileri, telemetri kayıtları ve yerel maliyet haritaları zaman damgalı olarak kaydedilir; her seyir bir sonraki optimizasyon döngüsüne doğrudan veri sağlar.
+
+---
+
+## 🎯 TEKNOFEST İDA Görev Profilleri & Puanlama Stratejisi (315 Puan)
+
+<div align="center">
+  <img src="assets/sungur_d_tactical.jpg" alt="SUNGUR-D TEKNOFEST İDA 3 Parkur Taktik Harekat Şeması" width="100%" />
+  <br/>
+  <sub><i>Şekil 1: SUNGUR-D 3 Parkurlu Taktik Harekat Profili — (Sol) Parkur-1 Turuncu Kenar Dubası Slalomu · (Orta) Parkur-2 Sarı Engel Sakınma &amp; LiDAR Tarama · (Sağ) Parkur-3 Kamikaze Hedef Kilidi &amp; Kıyı İHA Rölesi</i></sub>
+</div>
+
+<br/>
+
+**SUNGUR-D** görev yöneticisi, ödül sıralamasına girmek için zorunlu olan **Parkur-1 + Parkur-2** barajını yüksek güvenlik marjıyla aşmayı ve **145 puanlık Parkur-3 (+İHA)** etabında dereceye oynayacak hassasiyeti yakalamayı hedefler:
+
+| Bileşen | Maks. Puan | Ağırlık | Parkur / Hedef Unsuru (V1.2) | SUNGUR-D Otonomi & Kontrol Stratejisi |
+| :--- | :---: | :---: | :--- | :--- |
+| **KTR — Kritik Tasarım Raporu** | **15** | %4,8 | Maks. 30 sayfa mühendislik raporu | Sistem mimarisi, mekanik/hidrodinamik analiz, güç/E-Stop şeması, RF planı ve test doğrulamaları |
+| **Parkur-1: Nokta Takibi** | **55** | %17,5 | **Turuncu (`RAL 2003`)** armut tip kenar dubaları | GNSS/IMU EKF + görsel/LiDAR kapı merkezleme + düşük gecikmeli yaw PID; geçiş sırasında dinamik costmap beslemesi |
+| **Parkur-2: Engelli Ortamda Nokta Takibi** | **100** | %31,7 | **Sarı (`RAL 1026`)** armut tip engel dubaları | Ön-haritalamasız `Rolling Costmap` + **Enhanced A\*** + **LOS** yerel kaçınma ile sıfır temas ve sıfır müdahale |
+| **Parkur-3: Kamikaze Angajmanı** | **100** | %31,7 | **Siyah (`RAL 9005`) / Kırmızı (`RAL 3026`) / Yeşil (`RAL 6037`)** büyük hedef dubaları (`Ø640 × 950 mm`) | Çok çerçeveli renk + stereo boyut doğrulaması, **TS3 sıfır yanlış temas koruması** ve terminal fiziksel angajman |
+| **Parkur-3 Bonus: İHA ile Hedef Tespiti** | **+45** | %14,3 | Kıyı bölgesindeki renkli plakanın İHA tarafından otonom tespiti | ≤5 kg İHA üzerinde onboard renk tespiti → video aktarımsız hafif telemetri ile YKİ rölesi üzerinden İDA'ya aktarım |
+| **TOPLAM HEDEF PUAN** | **315** | **%100** | *+15 puan opsiyonel ilk gönüllü bonusu* | **Kesintisiz tek seferde 3 parkur tam otonom icra** |
+
+### 🧭 Parkur Bazlı İcra Kuralları ve Tasarım Kararları
+
+- **Parkur-1 — Nokta Takibi (`55 Puan`):**
+  - USB ile `dd.ddddddd` ondalık derece formatında yüklenen görev noktaları yerel ENU koordinatlarına dönüştürülür.
+  - Şartname gereği görev noktaları her zaman iki kenar dubasının tam ortasında olmayabileceğinden ve dubalar deniz koşullarında sürüklenebileceğinden, **SUNGUR-D** sabit duba sayısına bağımlı kalmadan **Turuncu (RAL 2003)** armut tip kenar dubalarını algılayıp dinamik kapı merkezleme uygular.
+- **Parkur-2 — Engel Bulunan Ortamda Nokta Takibi (`100 Puan`):**
+  - Parkur-1 bitiminde **hiçbir YKİ/RC komutu olmadan** otomatik olarak Parkur-2'ye geçilir.
+  - Konumları önceden bilinmeyen **Sarı (RAL 1026)** armut tip engel dubaları, `SOR` + zamansal filtreli LiDAR ve stereo kamera füzyonuyla dinamik costmap'e işlenir. Aynı dubaya 30 sn sürekli temas (2 çarpma cezası) ve 40 sn parkur dışı kalma (2 çıkış cezası) riskine karşı koridor sınırı ve kurtarma (*recovery*) manevraları tanımlıdır.
+- **Parkur-3 — Kamikaze Angajmanı (`100 Puan`) + Opsiyonel İHA (`+45 Puan`):**
+  - Yanlış hedefe temas cezası (**TS3**) son derece ağırdır (*0 yanlış temas = 100 puan, 1 yanlış temas = 50 puan, 2 yanlış temas = 5 puan*). Bu nedenle terminal angajman fazında **yalnızca doğrulanan hedef duba** costmap'ten çıkarılır (`safety_margin = 0.0 m`); diğer iki renkteki hedef dubaları için kaçınma marjı artırılır.
+  - İHA'sız senaryoda hedef renk bilgisi görev başlamadan önce İDA'ya yüklenir ve hareket anında kilitlenir. İHA'lı senaryoda kıyı uçuş bölgesi içinde kalan ≤5 kg İHA, hedef rengini araç üstünde otonom tespit edip YKİ rölesiyle İDA'ya iletir.
+
+---
+
+## 🏛 Sistem Mimarisi & Bilişsel Topoloji
+
+**SUNGUR-D**, tüm algılama, haritalama, karar ve kontrol döngülerini **araç üzerinde** çalıştırır. Aşağıdaki mimari, donanım ve yazılım katmanları arasındaki deterministik veri ve emniyet akışını göstermektedir:
+
+```mermaid
+graph TD
+    subgraph SENS["Araç Üzeri Sensör Katmanı (Onboard Sensors)"]
+        ZED["Stereolabs ZED 2i (IP66) — RGB-D 1280x720 @ 30 FPS"]
+        LIDAR["RPLidar A3 (Su Geçirmez Kubbe) — 360° Lazer @ 10 Hz"]
+        PIX_S["Pixhawk 6C — GNSS + Pusula + IMU EKF"]
+    end
+
+    subgraph COMPUTE["Jetson Orin Nano — ROS 2 Humble (%100 Onboard)"]
+        YOLO["YOLOv10s (TensorRT FP16) — Duba & Hedef Tespiti"]
+        SOR["SOR + Zamansal Filtre — Dalga & Parlama Bastırma"]
+        EKF["Marine EKF — Konum, Hız & Yönelim Kestirimi"]
+        CM["Dynamic Rolling Costmap — Ön-Haritalamasız Yerel Harita"]
+        PLAN["Enhanced A* Global + LOS Yerel Kaçınma"]
+        PID["Kapalı Döngü PID — Hız & Yaw (Anti-Windup + Wrap)"]
+        ALLOC["Diferansiyel İtki Tahsisi — Deadband, Slew-Rate, V-Komp."]
+        LOG["Zorunlu 3-Dosya Kayıtçısı — Kamera MP4, LiDAR MP4, CSV, Costmap"]
+    end
+
+    subgraph ACT["İtki & Eyleyici Katmanı"]
+        ESC["2x BlueRobotics Basic ESC (1100-1900 us PWM)"]
+        T200["2x BlueRobotics T200 Fırçasız İtici (Parmak Korumalı Nozul)"]
+    end
+
+    subgraph SAFETY["Emniyet, Güç & Sub-GHz Haberleşme"]
+        RF["Kanal Seçilebilir Sub-GHz (433/868/915 MHz) Telemetri & RC"]
+        ESTOP["Fiziksel Kırmızı E-Stop + Uzaktan RF Güç Kesici (Kontaktör/Röle)"]
+        BAT["4S LiPo (14.8V Nominal) + İzole Aviyonik DC-DC"]
+    end
+
+    ZED --> YOLO
+    ZED --> EKF
+    LIDAR --> SOR
+    PIX_S --> EKF
+
+    YOLO --> CM
+    SOR --> CM
+    EKF --> CM
+    EKF --> PLAN
+    EKF --> PID
+
+    CM --> PLAN
+    PLAN --> PID
+    PID --> ALLOC
+    ALLOC -->|"MAVLink / PWM"| PIX_S
+    PIX_S -->|"PWM"| ESC
+    ESC --> T200
+
+    YOLO --> LOG
+    SOR --> LOG
+    CM --> LOG
+    EKF --> LOG
+
+    RF <-->|"Telekomut / Telemetri (Video Yok)"| PIX_S
+    RF -.->|"YKİ Harita & Mod İzleme"| COMPUTE
+    BAT --> ESTOP
+    ESTOP -->|"Ana İtki Güç Hattı"| ESC
+    BAT -->|"İzole Regülatör"| COMPUTE
+    BAT -->|"İzole Regülatör"| PIX_S
+```
+
+### Deterministik Görev Durum Makinesi
 
 ```mermaid
 stateDiagram-v2
-    [*] --> STANDBY: Sistem Başlatma & Watchdog OK
-    STANDBY --> GEOMETRIC_GATE: Görev Emri (Parkur 1)
-    note right of GEOMETRIC_GATE
-        Geometri + EMA + PID
-        + Arka Planda Sıcak Costmap
-        + Yakın Mesafe Refleks Koruması
-    end note
-    GEOMETRIC_GATE --> COSTMAP_ASTAR: 3/3 GN1 Kapısı Geçildi (Parkur 2)
-    note right of COSTMAP_ASTAR
-        Sıcak Costmap2D + Enhanced A*
-        + Vectorized DWA Local Planner
-    end note
-    COSTMAP_ASTAR --> PRECISION_DOCKING: Engel Bölgesi Geçildi (Parkur 3)
-    PRECISION_DOCKING --> COMPLETED: Yanaşma & Duruş Tamamlandı
-    GEOMETRIC_GATE --> EMERGENCY_STOP: Watchdog / Kritik Batarya / Geofence
-    COSTMAP_ASTAR --> EMERGENCY_STOP: Watchdog / Kritik Batarya / Geofence
-    PRECISION_DOCKING --> EMERGENCY_STOP: Watchdog / Kritik Batarya / Geofence
-    COMPLETED --> [*]
+    [*] --> STANDBY: Sistem Açılışı & Sensör Kontrolü
+    STANDBY --> MISSION_UPLOAD: YKİ GUI Görev (dd.ddddddd) & Hedef Renk Yükleme
+    MISSION_UPLOAD --> PARKUR_1: Kablosuz Başlatma (Post-Start Komut Kilidi Aktif)
+
+    state PARKUR_1 {
+        [*] --> Nokta_Takibi: Turuncu (RAL 2003) Kapı Merkezleme
+    }
+    PARKUR_1 --> PARKUR_2: Otomatik Geçiş (Sıfır YKİ Müdahalesi)
+
+    state PARKUR_2 {
+        [*] --> Engel_Kacinma: Sarı (RAL 1026) Dinamik Costmap + Enhanced A*
+    }
+    PARKUR_2 --> PARKUR_3_KAMIKAZE: Son Kapı Geçişi Tamam (Otomatik Geçiş)
+
+    state PARKUR_3_KAMIKAZE {
+        [*] --> Hedef_Dogrulama: RAL 9005 / 3026 / 6037 + 640x950 mm Boyut Kilidi
+        Hedef_Dogrulama --> Terminal_Angajman: TS3 Korumalı Fiziksel Temas
+    }
+
+    PARKUR_3_KAMIKAZE --> MANUAL_RETURN: Angajman Tamamlandı (RC Manuel Dönüş)
+    MANUAL_RETURN --> STANDBY: Karaya Alım & 20 Dk USB 3-Dosya Teslimi
+
+    STANDBY --> E_STOP: Fiziksel / Uzaktan Güç Kesme
+    MISSION_UPLOAD --> E_STOP: Fiziksel / Uzaktan Güç Kesme
+    PARKUR_1 --> E_STOP: Güç Kesme / Kritik Batarya / Watchdog
+    PARKUR_2 --> E_STOP: Güç Kesme / Kritik Batarya / Watchdog
+    PARKUR_3_KAMIKAZE --> E_STOP: Güç Kesme / Kritik Batarya / Watchdog
+    MANUAL_RETURN --> E_STOP: Fiziksel / Uzaktan Güç Kesme
+    E_STOP --> STANDBY: Donanımsal Reset & Emniyet Onayı
 ```
 
 ---
 
-## 📊 Uçtan Uca Simülasyon Raporu
+## 🛠 Donanım & Sensör Envanteri (BOM)
 
-`scripts/run_full_mission_sim.py` aracı; 3-DOF katamaran hidrodinamiği (`USVSimulator`), 180-ışınlı gürültülü LiDAR + dalga parıltısı (glint) aykırı değerleri, `SOR` + `TemporalPersistenceFilter`, `MarineEKF`, `HybridAutonomyController` ve `T200ThrusterMixer` bileşenlerini **tek kapalı döngüde** çalıştırır.
-
-<div align="center">
-  <img src="docs/reports/mission_sim_report.png" alt="KÖRFEZ 3-Parkur Uçtan Uca Simülasyon Raporu" width="96%" />
-</div>
-
-### Doğrulanmış Görev Karnesi (`--seed 42`)
-
-| Metrik | Sonuç | Durum |
-| :--- | :---: | :---: |
-| **Parkur 1 — GN1 Kapı Geçişi** | `3 / 3` | ✅ |
-| **Parkur 1 → 2 Geçişi (Warm Costmap)** | `Adım 272` (`536` sıcak hücre) | ✅ |
-| **Parkur 2 → 3 Geçişi** | `Adım 573` | ✅ |
-| **Minimum Engel Açıklığı** | `1.28 m` (güvenlik marjı `0.50 m`) | ✅ |
-| **Çarpışma Sayısı** | `0` | ✅ |
-| **Final Yanaşma Hatası / Açı / Hız** | `0.55 m` / `4.9°` / `0.13 m/s` | ✅ |
-| **Toplam Görev Süresi** | `83.1 s` (`831` adım, `dt = 0.1 s`) | ✅ **PASS** |
-
----
-
-## ⚡ Costmap + Geliştirilmiş A* Performans Analizi
-
-> Detaylı analiz ve gerçek su ortamı stratejisi: **[docs/NAVIGATION.md](docs/NAVIGATION.md)**
-
-Küresel yol planlayıcı (`EnhancedAStarPlanner`), engellerden güvenli marj bırakmak için aşağıdaki maliyet fonksiyonunu optimize eder:
-
-$$f(n) = g(n) + h(n) + w_{\text{obs}} \cdot \hat{c}_{\text{costmap}}(n)$$
-
-- **Neden Jetson Orin Nano CPU'sunu Yormaz?**
-  1. **GPU / CPU Ayrımı:** YOLOv10s (TensorRT FP16) ve ZED 2i derinlik hesabı Jetson GPU üzerinde koşar; CPU navigasyon ve kontrol için boştur.
-  2. **$O(1)$ Önceden Hesaplanmış Maliyet:** Engel uzaklık cezası $\hat{c}_{\text{costmap}}(n)$ her düğüm genişletmede sıfırdan hesaplanmaz; `InflationLayer` üzerinde önceden şişirilmiş `uint8` matrisinden tek bellek okumasıyla alınır.
-  3. **Global / Local Frekans Ayrımı:** A* yalnızca rota başlangıcında veya yol kapandığında (~1–2 Hz) çalışır; anlık kaçınma 10–15 Hz'de çok küçük yerel pencerede çalışan DWA tarafından yürütülür.
-
-### Tekrarlanabilir Benchmark Sonuçları (`python scripts/benchmark_navigation.py`)
-
-*Saf Python 3.12 + NumPy ortamında (C++ / ROS2 Nav2 derlemesi olmadan), senaryo başına 5 çalıştırmanın ortalaması:*
-
-| Senaryo | Izgara Boyutu | Şamandıra / Engel | Update + Inflation | A* Global Plan | Genişletilen Düğüm | Rota Uzunluğu | DWA Local |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `50×50m @ 0.20m` | `250×250` | `45` | `13.27 ms` | `107.53 ms` | `10,568` | `63.8 m` | **`1.22 ms`** |
-| `100×100m @ 0.25m` | `400×400` | `90` | `18.76 ms` | `278.83 ms` | `19,513` | `134.1 m` | **`1.15 ms`** |
-| `200×200m @ 0.50m` | `400×400` | `125` | `14.68 ms` | `52.71 ms` | `2,878` | `274.4 m` | **`1.02 ms`** |
-| `100×100m @ 0.20m` | `500×500` | `90` | `27.46 ms` | `197.02 ms` | `17,343` | `133.2 m` | **`1.37 ms`** |
-
----
-
-## 🛠 Donanım Mimarisi & CAD Blueprint
-
-> Detaylı sistem topolojisi, TF2 ağacı ve güç izolasyonu: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** • **[docs/PROPULSION.md](docs/PROPULSION.md)**
-
-<div align="center">
-  <img src="docs/assets/korfez_hardware_blueprint.svg" alt="KÖRFEZ Katamaran İDA Donanım Blueprint" width="96%" />
-</div>
-
-| Alt Sistem | Bileşen | Teknik Spesifikasyon | Görev |
+| Alt Sistem | Bileşen | Teknik Spesifikasyon | Görev & Şartname Uyumu |
 | :--- | :--- | :--- | :--- |
-| **Gövde** | Çift Gövdeli Katamaran | `1.20 m` boy × `0.85 m` en · `18.0 kg` | Yüksek yanal stabilite ve düşük hidrodinamik sürükleme |
-| **Yapay Zeka & Ana Bilgisayar** | **NVIDIA Jetson Orin Nano** | Ubuntu 22.04 LTS · ROS2 Humble · TensorRT FP16 | YOLOv10s, EKF, Costmap2D, A* / DWA, Görev Otonomisi |
-| **Uçuş / Seyir Kontrolcüsü** | **Pixhawk 6C** | Dahili IMU + EKF stabilizasyon | Düşük seviye yönelim kestirimi ve PWM çıkışı |
-| **Görsel Algılama** | **Stereolabs ZED 2i** | `1280×720 @ 30 FPS` · RGB-D | Şamandıra renk/derinlik tespiti ve kapı merkezleme |
-| **Lazer Tarayıcı** | **RPLidar A3** | `360°` · `0.2–25.0 m` · `10 Hz` | 2B engel tespiti, SOR + zamansal filtre beslemesi |
-| **İtki Sistemi** | **2× BlueRobotics T200** | `5.1 kgf @ 16V` · `0.60 m` motor açıklığı · `1100–1900 µs` | Diferansiyel sürüş, deadband & slew-rate korumalı kontrol |
-| **Güç & Güvenlik** | **4S LiPo + İzole DC-DC + Kill Switch** | `16.0V` nominal · `14.4V` RTH · `13.6V` failsafe | Motor akım sıçramalarından izole sensör/hesaplama beslemesi |
+| **Görev Bilgisayarı** | **NVIDIA Jetson Orin Nano** | ARM Cortex-A78AE + Ampere GPU · Ubuntu 22.04 LTS · ROS 2 Humble · TensorRT FP16 | %100 araç üstü algılama, yerel haritalama, otonomi ve veri kaydı *(dahili Wi-Fi/BT kapalı)* |
+| **Otopilot & Durum Kestirimi** | **Pixhawk 6C + GNSS / Pusula** | STM32H7 · Yedekli IMU · Harici GNSS + Manyetometre · MAVLink v2 | EKF yönelim/konum kestirimi, RC manuel dönüş, PWM üretimi ve donanımsal failsafe |
+| **Stereo RGB-D Kamera** | **Stereolabs ZED 2i** | IP66 sızdırmaz gövde · `1280×720 @ 30 FPS` · Stereo derinlik haritası | Duba renk/sınıf tespiti, metrik boyut doğrulaması ve mesafe ölçümü |
+| **2B Lazer Tarayıcı** | **Slamtec RPLidar A3** *(Su Geçirmez Kubbe)* | `360°` tarama · `25 m` menzil · Optik şeffaf yağmur/serpinti muhafazası | 360° engel algılama, kümeleme ve ön-haritalamasız dinamik costmap beslemesi |
+| **Elektrikli İtki Sistemi** | **2× BlueRobotics T200 (Fırçasız)** + Basic ESC | Fırçasız su altı iticisi · Köreltilmiş pervane + **parmak korumalı nozul** · `1100–1900 µs` PWM | Yüksek manevralı diferansiyel tahrik (ileri/geri asimetri ve voltaj kompanzasyonlu) |
+| **Enerji & İzolasyon** | **4S LiPo Batarya + İzole DC-DC** | **14.8 V nominal** (`16.8 V` tam dolu) · Sızdırmaz batarya bölmesi · İzole aviyonik hattı | İtki akım sıçramalarından yalıtılmış kararlı Jetson/Pixhawk beslemesi |
+| **RF Telemetri & RC** | **Kanal Seçilebilir Sub-GHz (433 / 868 / 915 MHz)** | 2.4–2.8 GHz ve 5.15–5.85 GHz bantları dışında seçilebilir frekans kanalı | Hakem frekans tahsisine tam uyum, telekomut/telemetri ve YKİ harita takibi |
+| **Acil Durdurma (E-Stop)** | **Fiziksel Kırmızı Anahtar + Uzaktan RF Güç Kesici** | Gövde üstü kırmızı buton + yüksek akımlı kontaktör/röle kesici devresi | Motor/aktüatör **ana gücünü** (yalnızca PWM sinyali değil) anında fiziksel kesme |
 
 ---
 
-## 🧩 Yazılım Yığını & Modül Envanteri
+## 🧠 Algılama, Navigasyon & Kontrol Matematiği
 
-```mermaid
-graph LR
-    subgraph SENS["Sensörler & Algılama (ida_perception)"]
-        L["RPLidar A3 /scan"] --> SOR["SOR + Temporal Filter"]
-        Z["ZED 2i /zed2i/buoys"] --> GD["GateDetector"]
-        I["IMU / GPS"] --> EKF["5-State MarineEKF"]
-        SOR --> FUS["SensorFusionTracker"]
-        GD --> FUS
-    end
+### 1. TEKNOFEST 2026 V1.2 Duba RAL Renk & Geometri Matrisi
 
-    subgraph NAV["Navigasyon & Görev (ida_navigation + ida_mission)"]
-        FUS --> CM["Costmap2D + InflationLayer"]
-        EKF --> HYB["HybridAutonomyController"]
-        GD --> HYB
-        CM --> AS["EnhancedAStarPlanner"]
-        AS --> DWA["LocalObstacleAvoidance"]
-        DWA --> HYB
-        WD["SafetyWatchdog"] --> HYB
-    end
+Parkur içerisinde **yalnızca Armut tip** dubalar kullanılır; parkur dışındaki güvenlik çitinde yer alan **beyaz sosis tip** dubalar algılama hattında dışlanır (*false-positive filtering*):
 
-    subgraph CTRL["Kontrol & İcra (ida_control)"]
-        HYB --> PID["PID + HeadingPID"]
-        PID --> MIX["T200ThrusterMixer"]
-        MIX --> T200["2× T200 PWM (1100-1900 µs)"]
-    end
+| Duba Sınıfı | Parkur Rolü | Tip & Fiziksel Ölçüler (V1.2) | Standart RAL Kodu | Algılama & Doğrulama Yöntemi |
+| :--- | :--- | :--- | :--- | :--- |
+| **Parkur Kenar Dubası** | Parkur-1 & Parkur-2 sınır kapıları | Armut tip · Çap `30 cm` · Yükseklik `50 cm` *(bayrak hariç)* | **Turuncu** (`RAL 2003`) | YOLOv10s + ZED 2i derinlik + kapı çifti eşleştirme |
+| **Engel Dubası** | Parkur-2 dinamik engel kaçınma | Armut tip · Çap `30 cm` · Yükseklik `50 cm` *(bayrak hariç)* | **Sarı** (`RAL 1026`) | RPLidar A3 (SOR + kümeleme) + YOLOv10s füzyonu |
+| **Hedef Dubaları** | Parkur-3 Kamikaze angajmanı | Büyük hedef dubası · Çap `640 mm` · Yükseklik `950 mm` | **Siyah** (`RAL 9005`), **Kırmızı** (`RAL 3026`), **Yeşil** (`RAL 6037`) | Çok çerçeveli sınıf/renk oylaması + stereo metrik boyut doğrulaması |
+| **Dış Güvenlik Çiti** | Parkur dışı emniyet çemberi | Sosis tip *(yalnızca parkur dışında)* | **Beyaz** | Parkur içi navigasyon/hedef sınıflarından hariç tutulur |
 
-    style CM fill:#0F294A,stroke:#00E5FF,color:#fff
-    style HYB fill:#1E1B4B,stroke:#A78BFA,color:#fff
-    style MIX fill:#064E3B,stroke:#00FF9C,color:#fff
+> [!TIP]
+> Dubaların suya batma yüksekliği dalga ve akıntı şartlarına göre değiştiğinden, algılama boru hattı sabit piksel yüksekliğine değil **stereo derinlik + LiDAR kümeleme füzyonuna** dayanır. Detaylar: [docs/PERCEPTION.md](docs/PERCEPTION.md)
+
+### 2. Dinamik Yol Planlama (Ön-Haritalamasız Rolling Costmap + Enhanced A\*)
+
+Ön-haritalama yasağı gereği statik harita kullanılmaz; araç çevresinde sürekli güncellenen **Dynamic Rolling Costmap** üzerinde **Enhanced A\*** küresel planlayıcı aşağıdaki sayısal kararlı maliyet fonksiyonunu optimize eder:
+
+$$f(n) = g(n) + h(n) + \frac{w}{d_{\text{obs}}(n) + \epsilon}$$
+
+- $g(n)$: Başlangıçtan $n$ düğümüne kat edilen gerçek yol maliyeti.
+- $h(n)$: Hedefe olan sezgisel (*heuristic*) mesafe.
+- $d_{\text{obs}}(n)$: En yakın engele olan metrik mesafe; $\epsilon > 0$ sıfıra bölme (*singularity*) korumasıdır.
+- $w$: Engelden uzaklaşma ağırlığı; aracı dar kapı geçişlerinde ve engel koridorlarında doğal olarak güvenli orta hatta çeker. Detaylar: [docs/NAVIGATION.md](docs/NAVIGATION.md)
+
+### 3. Kapalı Döngü Kontrol & Diferansiyel İtki Tahsisi
+
+İleri hız (*surge*) ve baş açısı (*yaw*) kontrolü, ayrık zamanlı PID kontrolörleriyle yürütülür:
+
+$$u[k] = K_p e[k] + I[k] + K_d \frac{e[k] - e[k-1]}{\Delta t}$$
+
+- **Açı Sarma Koruması (*Angle Wrapping*):** $\pm 180^\circ$ geçişinde istemsiz dönmeyi (Otonomi Videosu eleme sebebi) önlemek için $e_\psi[k] = \operatorname{atan2}(\sin(\psi_{\text{hedef}} - \psi[k]),\, \cos(\psi_{\text{hedef}} - \psi[k])) \in [-\pi, \pi]$.
+- **Anti-Windup & Eğim Sınırlama:** İntegral doygunluk koruması ($I[k] \in [-I_{\max}, I_{\max}]$), ESC ölü bölge telafisi, slew-rate sınırlaması ve 4S LiPo voltaj kompanzasyonu uygulanır. Detaylar: [docs/PROPULSION.md](docs/PROPULSION.md)
+
+---
+
+## 🛡️ Şartname Uyumluluk & Emniyet Matrisi
+
+| Kategori | TEKNOFEST İDA Şartname Kriteri | SUNGUR-D Uyum & Uygulama Politikası |
+| :--- | :--- | :--- |
+| **Boyut & Ağırlık (§4.2)** | Gövde min `75×75×30 cm`, toplam maks `150×200×200 cm`, ağırlık **`< 50 kg`** | Katamaran gövde zarfı, yuvarlatılmış keskin kenarsız hatlar, en az 1 çeki demiri, iskele/sancak/kıç 3 bölgede ≥%50 boyutlu takım adı |
+| **Deniz & Hava Şartları (§4.1–4.2)** | **Deniz Durumu-2** ve yağmur altında kesintisiz görev | Sızdırmaz batarya ve aviyonik bölmeleri, IP66 ZED 2i, su geçirmez kubbe içi RPLidar A3, esnek gerinim azaltmalı yalıtımlı kablolama |
+| **RF & Wi-Fi Disiplini (§4.1, §5.5.4.3.2)** | `2.4–2.8 GHz`, `5.15–5.85 GHz` ve `4G/LTE` **yasak** (-55 puan); başka takım yarışırken RF açık bırakma **-150 puan**; görüntü aktarımı yasak | Jetson dahili Wi-Fi/BT kapalı, `ROS_LOCALHOST_ONLY=1`, yalnızca hakem tahsisli kanal seçilebilir Sub-GHz telemetri/RC, saha RF susturma kontrol listesi |
+| **Çift Katmanlı E-Stop (§4.2)** | Araç üstü kırmızı buton + YKİ/RC uzaktan güç kesme *(sadece PWM kesmek yetersiz)* | Motor/aktüatör ana güç beslemesini doğrudan kesen fiziksel kırmızı anahtar ve uzaktan RF kontaktör/röle devresi |
+| **Görev & Komut Akışı (§5.5.3.1)** | YKİ GUI ile görev yükleme, yalnızca kablosuz başlatma, hareket sonrası komut yasağı | Başlatma sonrası yalnızca uzaktan güç kesme aktif; tüm otonomi kararları ve parkur geçişleri araç üstünde kilitli |
+| **Otonomi Gösterimi Videosu (§3.3)** | 3 bölmeli senkron ekran (YKİ + canlı hız/yaw/kuvvet grafikleri + dış kamera), 4 noktalı dikdörtgen, E-Stop & kuru kapak kanıtı | Tek çekim kesintisiz 720p+ (2–5 dk) YouTube gösterimi; gerçek hız/yaw + setpoint + thruster kuvvet talepleri canlı senkronize |
+
+---
+
+## 💾 Zorunlu 3-Dosya Veri Kayıt Mimarisi (20 Dk USB Teslimi)
+
+Şartname §4.2 ve §5.5.4.3.5 uyarınca, İDA'nın karaya alınmasından itibaren **20 dakika içinde** takımın kendi USB belleği ile teslim edilmesi gereken 3 veri dosyası *(eksik her dosya için -5 ceza puanı)* araç üstünde $\ge 1\text{ Hz}$ frekansla kaydedilir:
+
+| Dosya | Şartname Tanımı | Zorunlu Format & İçerik |
+| :--- | :--- | :--- |
+| **Dosya 1a — İşlenmiş Kamera** | Otonomi Sensörleri Veri Seti (Kamera) | **MP4** ($\ge 1\text{ Hz}$) · Her karede zaman etiketi + tespit/takip çerçeveleri (bbox) + sınıf etiketleri |
+| **Dosya 1b — Diğer Sensörler (LiDAR)** | Her ek otonomi sensörü için ayrı dosya | **MP4** ($\ge 1\text{ Hz}$) · Zaman etiketli + kümeleme / ayırma (*clustering/segmentation*) görselleştirmesi |
+| **Dosya 2 — Araç Telemetrisi** | İlk satırı başlık (*header*) olan tablo | **CSV** ($\ge 1\text{ Hz}$) · `lat`, `lon`, yer hızı (`ground_speed`), `roll`, `pitch`, `heading`, `speed_setpoint`, `heading_setpoint` |
+| **Dosya 3 — Yerel Harita** | Lokal harita / costmap / engel haritası | **$\ge 1\text{ Hz}$** · Zaman damgalı dinamik lokal costmap / engel haritası çıktısı |
+
+---
+
+## 📁 Dizin Yapısı
+
+```text
+teknofest-insansiz-deniz-araci-korfez/
+├── assets/                          # SUNGUR-D proje görselleri ve medya varlıkları
+│   ├── sungur_d_hero.jpg            # Ana platform görseli (16:9)
+│   └── sungur_d_tactical.jpg        # 3 parkurlu taktik harekat şeması (16:9)
+├── config/
+│   └── params.yaml                  # Sensör, navigasyon ve PID kontrol parametreleri
+├── docs/
+│   ├── PERCEPTION.md                # Görsel algılama, stereo derinlik ve LiDAR füzyonu
+│   ├── NAVIGATION.md                # Dinamik costmap ve A* yol planlama mimarisi
+│   ├── PROPULSION.md                # Çift T200 fırçasız itki ve PID kontrol tasarımı
+│   └── reports/                     # Simülasyon telemetri kayıtları (CSV & PNG)
+├── scripts/
+│   ├── setup.sh                     # Ubuntu 22.04 + ROS 2 Humble ortam kurulum betiği
+│   └── telemetry_viewer.py          # Telemetri CSV analiz ve grafik oluşturma aracı
+├── src/
+│   ├── ida_description/             # Araç mekanik, URDF/Xacro ve simülasyon modeli
+│   ├── ida_perception/              # Kamera (YOLOv10) + LiDAR algılama paketi
+│   ├── ida_navigation/              # Waypoint, dinamik costmap ve yol planlama paketi
+│   └── ida_control/                 # PID, thruster tahsisi ve failsafe kontrol paketi
+├── LICENSE                          # MIT Lisansı
+└── README.md                        # SUNGUR-D ana proje dokümantasyonu
 ```
 
-| Paket | Modüller | Temel Sınıflar / İşlevler |
-| :--- | :--- | :--- |
-| **[`src/ida_perception`](src/ida_perception/)** | `lidar_filter.py`, `buoy_detector.py`, `ekf_fusion.py` | `LidarScan`, `polar_to_cartesian`, `StatisticalOutlierRemoval`, `TemporalPersistenceFilter`, `GateDetector`, `MarineEKF`, `SensorFusionTracker` |
-| **[`src/ida_navigation`](src/ida_navigation/)** | `costmap.py`, `astar.py`, `local_planner.py` | `Costmap2D`, `InflationLayer`, `EnhancedAStarPlanner`, `PlanResult`, `LocalObstacleAvoidance` |
-| **[`src/ida_control`](src/ida_control/)** | `pid.py`, `thruster_mixer.py`, `usv_simulator.py` | `PIDController`, `HeadingPIDController`, `T200ThrusterMixer`, `estimate_thrust_kgf`, `USVSimulator` |
-| **[`src/ida_mission`](src/ida_mission/)** | `state_machine.py`, `mission_profiles.py`, `hybrid_autonomy.py` | `MissionStateMachine`, `SafetyWatchdog`, `Geofence`, `BuoyChannelMission`, `ObstacleAvoidanceMission`, `AutonomousDockingMission`, `HybridAutonomyController` |
-| **[`src/ida_ros2`](src/ida_ros2/)** | `perception_node.py`, `navigation_node.py`, `control_node.py` | `KorfezPerceptionNode`, `KorfezNavigationNode`, `KorfezControlNode` (`ROS2_AVAILABLE` korumalı) |
-
 ---
 
-## 🤖 ROS2 Humble Topolojisi & Gazebo Garden Simülasyonu
+## 🚀 Hızlı Kurulum ve Telemetri Analizi
 
-### ROS2 Düğüm ve Topic Matrisi (`korfez_autonomy`)
-
-| Düğüm | Abonelikler (Subscriptions) | Yayınlar (Publishers) |
-| :--- | :--- | :--- |
-| **`korfez_perception_node`** | `/scan`, `/imu/data`, `/zed2i/buoys` | `/korfez/filtered_obstacles`, `/korfez/odometry`, `/korfez/active_gate` |
-| **`korfez_navigation_node`** | `/korfez/filtered_obstacles`, `/korfez/odometry`, `/goal_pose` | `/korfez/global_path`, `/cmd_vel` |
-| **`korfez_control_node`** | `/cmd_vel`, `/korfez/odometry`, `/battery_state` | `/thrusters/pwm` |
-
-### Gazebo Garden / Ignition SDF 1.9 Dünyası
-
-- **Araç Modeli:** [simulation/models/korfez/model.sdf](simulation/models/korfez/model.sdf) — 18.0 kg katamaran, 2× `gz::sim::systems::Thruster`, `rgbd_camera` (ZED 2i), `gpu_lidar` (RPLidar A3), `imu`, `navsat` (GPS).
-- **Yarışma Sahası:** [simulation/worlds/teknofest_ida_arena.sdf](simulation/worlds/teknofest_ida_arena.sdf) — 40×40 m geofenced su alanı (`1025 kg/m³` kaldırma kuvveti, DART 250 Hz fizik), Parkur 1 (3× 4.0 m kırmızı/yeşil GN1 kapısı), Parkur 2 (5 engel), Parkur 3 (3 bölmeli yanaşma iskelesi).
-- Detaylı simülasyon rehberi: **[simulation/README.md](simulation/README.md)**.
-
----
-
-## 🚀 Hızlı Başlangıç, Testler & ROS2 Bringup
-
-### 1️⃣ Saf Python Kurulumu, Testler & Benchmark (ROS2 Gerektirmez)
+### 1. Depoyu Klonlama ve Ortam Hazırlığı (Ubuntu 22.04 / ROS 2 Humble)
 
 ```bash
 git clone https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-korfez.git
 cd teknofest-insansiz-deniz-araci-korfez
-pip install -r requirements.txt
 
-# Tüm birim ve entegrasyon testlerini çalıştır (93 test)
-python -m pytest -v
-
-# Uçtan uca 3-parkur kapalı döngü görev simülasyonu ve rapor üretimi
-python scripts/run_full_mission_sim.py --no-show --output-plot docs/reports/mission_sim_report.png
-
-# Costmap + Enhanced A* + DWA CPU/gecikme benchmark'ı
-python scripts/benchmark_navigation.py
-
-# Telemetri özeti ve grafik dışa aktarımı
-python scripts/telemetry_viewer.py --input docs/reports/sim_telemetry_001.csv --no-show
+# ROS 2 Humble temel ortam kurulumu (Ubuntu 22.04)
+chmod +x scripts/setup.sh
+./scripts/setup.sh
 ```
 
-### 2️⃣ ROS2 Humble Workspace Derleme & Bringup (Ubuntu 22.04 / Jetson Orin Nano)
+> [!IMPORTANT]
+> Yarışma sahasında araç üstü **NVIDIA Jetson Orin Nano** üzerinde dahili Wi-Fi/Bluetooth donanımsal/yazılımsal olarak kapatılmalı (`sudo rfkill block all`) ve ROS 2 ağ trafiği araç içine sınırlandırılmalıdır (`export ROS_LOCALHOST_ONLY=1`).
+
+### 2. Telemetri Görselleştirme Aracı
+
+Örnek simülasyon telemetri verisini (`docs/reports/sim_telemetry_001.csv`) analiz edip grafik çıktısı almak için:
 
 ```bash
-mkdir -p ~/ida_ws/src && cd ~/ida_ws/src
-git clone https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-korfez.git korfez_autonomy
-cd ~/ida_ws
-rosdep install -i --from-path src --rosdistro humble -y
-colcon build --symlink-install
-source install/setup.bash
-
-# KÖRFEZ otonomi yığınını başlat
-ros2 launch korfez_autonomy korfez_bringup.launch.py use_sim_time:=false
+pip install pandas matplotlib
+python scripts/telemetry_viewer.py
 ```
 
-### 3️⃣ Gazebo Garden Yarışma Sahasını Başlatma
-
-```bash
-export GZ_SIM_RESOURCE_PATH="$(pwd)/simulation/models:${GZ_SIM_RESOURCE_PATH}"
-gz sim simulation/worlds/teknofest_ida_arena.sdf
-```
-
----
-
-## 📁 Proje Yapısı
-
-```text
-teknofest-insansiz-deniz-araci-korfez/
-├── .github/workflows/ci.yml              # GitHub Actions CI (Python 3.10 & 3.12)
-├── config/
-│   ├── params.yaml                       # Algılama, navigasyon, PID, T200, batarya & geofence
-│   └── nav2_costmap.yaml                 # ROS2 Nav2 Global/Local Costmap + Smac2D + DWB
-├── docs/
-│   ├── ARCHITECTURE.md                   # ROS2 topic/TF2 ağacı, donanım & Jetson checklist
-│   ├── HYBRID_AUTONOMY.md                # Hibrit 3-parkur stratejisi & warm costmap analizi
-│   ├── NAVIGATION.md                     # Costmap2D, O(1) inflation, A* & CPU analizi
-│   ├── PERCEPTION.md                     # YOLOv10s FP16, SOR, temporal filtre & Marine EKF
-│   ├── PROPULSION.md                     # PID anti-windup, T200 mikser & 3-DOF katamaran
-│   ├── assets/                           # Vektörel SVG hero banner ve donanım CAD blueprint
-│   └── reports/                          # Kapalı döngü simülasyon & telemetri raporları
-├── launch/
-│   └── korfez_bringup.launch.py          # ROS2 Humble sistem başlatma dosyası
-├── scripts/
-│   ├── run_full_mission_sim.py           # Uçtan uca 3-parkur görev simülatörü
-│   ├── benchmark_navigation.py           # Costmap + A* + DWA gecikme benchmark'ı
-│   ├── telemetry_viewer.py               # Headless CLI telemetri analiz aracı
-│   └── setup.sh                          # Ubuntu 22.04 ROS2 Humble kurulum betiği
-├── simulation/
-│   ├── README.md                         # Gazebo Garden çalıştırma rehberi
-│   ├── models/korfez/                    # SDF 1.9 katamaran modeli (model.sdf & model.config)
-│   └── worlds/teknofest_ida_arena.sdf    # TEKNOFEST 3-parkur yarışma dünyası
-├── src/
-│   ├── ida_perception/                   # Lidar SOR/temporal, buoy/gate detector, Marine EKF
-│   ├── ida_navigation/                   # Costmap2D, InflationLayer, Enhanced A*, DWA
-│   ├── ida_control/                      # PID, HeadingPID, T200ThrusterMixer, USVSimulator
-│   ├── ida_mission/                      # FSM, SafetyWatchdog, MissionProfiles, HybridAutonomy
-│   └── ida_ros2/                         # ROS2 Humble düğüm sarmalayıcıları
-├── tests/                                # 7 test modülü · 93 birim & entegrasyon testi
-├── package.xml                           # ROS2 ament_python (format 3) manifesti
-├── pyproject.toml                        # Python paket & pytest yapılandırması
-└── requirements.txt                      # Bağımlılıklar
-```
+<div align="center">
+  <img src="docs/reports/sim_telemetry_001.png" alt="SUNGUR-D Örnek Telemetri Analiz Grafiği" width="85%" />
+  <br/>
+  <sub><i>Şekil 2: <code>scripts/telemetry_viewer.py</code> ile üretilen örnek seyir hızı, yönelim ve güç profili çıktısı</i></sub>
+</div>
 
 ---
 
-## 📚 Dokümantasyon Merkezi
+## 🗺️ Geliştirme Yol Haritası
 
-| Doküman | İçerik |
-| :--- | :--- |
-| **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | ROS2 Humble düğüm/topic grafiği, REP-105 TF2 ağacı, güç izolasyonu ve Jetson saha kontrol listesi |
-| **[docs/HYBRID_AUTONOMY.md](docs/HYBRID_AUTONOMY.md)** | Parkur 1 (Geometri+PID + Warm Costmap) → Parkur 2 (A*+DWA) → Parkur 3 (Yanaşma) mimarisi |
-| **[docs/NAVIGATION.md](docs/NAVIGATION.md)** | 2 katmanlı Costmap2D, O(1) inflation, Geliştirilmiş A* ve Jetson Orin Nano CPU analizi |
-| **[docs/PERCEPTION.md](docs/PERCEPTION.md)** | ZED 2i + YOLOv10s FP16, deniz LiDAR gürültü filtreleme (SOR + temporal) ve 5-durumlu Marine EKF |
-| **[docs/PROPULSION.md](docs/PROPULSION.md)** | Anti-windup PID, T200 diferansiyel mikser, voltaj kompanzasyonu ve 3-DOF katamaran dinamiği |
-| **[simulation/README.md](simulation/README.md)** | Gazebo Garden SDF 1.9 katamaran modeli, sensör topic'leri ve yarışma sahası koordinatları |
+- [x] **Faz 1 — Sistem Mimarisi & Konsept Tasarım:** Katamaran gövde konsepti, donanım seçimi (Jetson Orin Nano, Pixhawk 6C, ZED 2i, RPLidar A3, 2× T200), şartname boşluk analizi ve **SUNGUR-D** kimlik dönüşümü.
+- [ ] **Faz 2 — ROS 2 Paket Altyapısı & Dijital İkiz:** `package.xml`/`setup.py`/`launch/` iskeleti, ROS 2 uyumlu `params.yaml`, URDF/Gazebo simülasyon dünyası ve 3-dosya veri kayıt paketi (`ida_logger`).
+- [ ] **Faz 3 — Otonomi Yığını & Parkur Algoritmaları:** Armut tip RAL duba algılama (YOLOv10s + LiDAR kümeleme), `dd.ddddddd` waypoint yükleyici, dinamik rolling costmap, Enhanced A\* + LOS, anti-windup PID ve Parkur-3 TS3 korumalı kamikaze durum makinesi.
+- [ ] **Faz 4 — Fiziksel Entegrasyon, Deniz Testleri & Yarışma Hazırlığı:** Fiziksel + RF güç kesici E-Stop, sub-GHz kanal testleri, Deniz Durumu-2 saha kalibrasyonu, 3 bölmeli **Otonomi Gösterimi Videosu (§3.3)** ve opsiyonel İHA hedef rölesi doğrulaması.
 
 ---
 
-## 📅 Proje Takvimi (Roadmap)
+## 👨‍💻 Proje Sorumlusu & Katkı
 
-- [x] **Faz 1:** Sistem Mimarisi, Donanım Seçimi & Güç İzolasyon Tasarımı
-- [x] **Faz 2:** Gazebo Garden SDF 1.9 Katamaran Modeli & 3-Parkur Yarışma Sahası
-- [x] **Faz 3:** Çekirdek Otonomi Yığını, Hibrit 3-Parkur Kontrolcüsü, ROS2 Düğümleri & 93 Testlik CI Doğrulaması
-- [ ] **Faz 4:** Gerçek Su Saha Testleri, Sensör Kalibrasyonu, Dalga/Yansıma Filtre İnce Ayarı & Yarışma Optimizasyonu
+<div align="left">
 
----
+**Bahattin Yunus Çetin**  
+*IT Architect | Mühendislik & Otonom Sistemler (Trabzon Of)*
 
-## 🤝 Katkı (Contribution)
+[![GitHub](https://img.shields.io/badge/GitHub-bahattinyunus-181717?style=for-the-badge&logo=github)](https://github.com/bahattinyunus)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Bahattin%20Yunus%20Çetin-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/bahattinyunus/)
 
-Pull request göndererek, issue açarak veya simülasyon/saha geri bildirimlerinizi paylaşarak projeye katkıda bulunabilirsiniz.
+</div>
+
+Katkıda bulunmak için **Pull Request** gönderebilir veya teknik önerileriniz için **Issue** açabilirsiniz.
 
 ---
 
 <div align="center">
-  <p><i>Milli Teknoloji Hamlesi yolunda, denizlerin otonom muhafızı...</i> 🇹🇷</p>
+  <p><i>Millî Teknoloji Hamlesi yolunda, denizlerin keskin görüşlü otonom muhafızı: <strong>SUNGUR-D</strong></i> 🇹🇷</p>
 </div>
 
 ---
