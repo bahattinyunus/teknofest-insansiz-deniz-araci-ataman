@@ -1,14 +1,4 @@
-<!-- TEKNOFEST-REPOSITORY-NAME:START -->
-> **Canonical repository:** `teknofest-insansiz-deniz-araci-ataman`
-<!-- TEKNOFEST-REPOSITORY-NAME:END -->
-
 <div align="center">
-
-<a href="https://www.teknofest.org/">
-  <img src="https://img.shields.io/badge/TEKNOFEST_PROJECT-ARAT_DYNAMICS-0B3D91?style=for-the-badge" alt="TEKNOFEST Project by Arat Dynamics" />
-</a>
-
-<br/><br/>
 
 # ⚓ ATAMAN
 ### *Mavi Vatan'ın Öncü Otonom İnsansız Deniz Aracı (İDA)*
