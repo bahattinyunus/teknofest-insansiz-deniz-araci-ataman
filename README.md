@@ -428,7 +428,7 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 
 <img src="./assets/ataman-identity.svg" width="100%" alt="ATAMAN — Otonom İnsansız Deniz Aracı" />
 
-<br/><br/><br/>
+<br/><br/>
 
 <p>
   <a href="https://github.com/ARAT-DYNAMICS"><strong>Arat Dynamics</strong></a>
@@ -438,9 +438,7 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
   <sub>Building What Comes Next · Tasarım &amp; Mühendislik</sub>
 </p>
 
-<p>
-  <sub><a href="https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-ataman#readme">↑ Başa Dön</a></sub>
-</p>
+<p><sub><a href="https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-ataman#readme">↑ Başa Dön</a></sub></p>
 
 </div>
 <!-- /ARAT-DYNAMICS-BRAND -->
