@@ -426,21 +426,21 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 <!-- ARAT-DYNAMICS-BRAND -->
 <div align="center">
 
-<h3>⚓ ATAMAN — Otonom İnsansız Deniz Aracı</h3>
+<h3>⚓ ATAMAN — TEKNOFEST</h3>
 
 <p>
-  <i>Millî Teknoloji Hamlesi yolunda, Mavi Vatan'ın öncü otonom deniz aracı.</i> 🇹🇷
+  <i>Millî Teknoloji Hamlesi yolunda, yerli ve milli teknolojinin öncü projesi. 🇹🇷</i>
 </p>
 
 <p>
   <a href="https://github.com/ARAT-DYNAMICS">
     <img src="https://img.shields.io/badge/ARAT_DYNAMICS-ENGINEERING-0B1F3A?style=for-the-badge" alt="Arat Dynamics Engineering" />
   </a>
-  <a href="https://www.teknofest.org/">
-    <img src="https://img.shields.io/badge/TEKNOFEST-İDA-C8102E?style=for-the-badge" alt="TEKNOFEST İDA" />
+  <a href="https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-korfez#readme">
+    <img src="https://img.shields.io/badge/TEKNOFEST-%C4%B0DA-C8102E?style=for-the-badge" alt="TEKNOFEST: TEKNOFEST" />
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/OPEN_SOURCE-MIT-1E293B?style=for-the-badge" alt="MIT License" />
+    <img src="https://img.shields.io/badge/OPEN_SOURCE-ARAT_DYNAMICS-1E293B?style=for-the-badge" alt="Open source by Arat Dynamics" />
   </a>
 </p>
 
@@ -450,7 +450,7 @@ ros2 launch launch/ataman_bringup.launch.py use_sim_time:=false
 </p>
 
 <p>
-  <sub><a href="#-ataman">↑ Başa Dön</a></sub>
+  <sub><a href="https://github.com/bahattinyunus/teknofest-insansiz-deniz-araci-korfez#readme">↑ Başa Dön</a></sub>
 </p>
 
 </div>
